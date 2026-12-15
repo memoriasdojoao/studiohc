@@ -105,6 +105,10 @@ Já veio do Google Maps (fonte real):
 - Horários: Ter a Sex 9h-18h30 · Sáb 8h30-17h · Dom e Seg fechado
 - 4 depoimentos reais de clientes
 
+Todo agendamento e contato vai direto para o WhatsApp com mensagem pronta
+(seção Agendar, botão de cada procedimento e formulário de contato).
+O número usado vem da coluna `whatsapp` da aba `config`.
+
 Ainda são **exemplos** (revise na planilha antes de publicar):
 
 - `planos` (Básico/Premium/VIP)

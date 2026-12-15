@@ -19,7 +19,7 @@ window.DADOS_PADRAO = {
     "facebook": "",
     "tiktok": "",
     "rodape_texto": "Salão de beleza e estética em Rio Negro - PR, com acolhimento, cuidado e profissionais apaixonadas pelo que fazem.",
-    "aviso_agendamento": "Escolha o serviço, data e horário. Ao confirmar, abriremos o WhatsApp para finalizar sua reserva."
+    "aviso_agendamento": "Fale com a gente pelo WhatsApp para agendar seu horário, tirar dúvidas ou escolher o melhor procedimento."
   },
   "categorias": [
     {
