@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio HC | Salão de Beleza &amp; Bem-Estar</title>
+<meta name="description" content="Studio HC - cabelo, unhas, cílios, maquiagem, estética e depilação. Confira o cardápio completo e agende seu horário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* ========== RESET & VARIÁVEIS ========== */
+  :root {
+    --primary: #b8912f;          /* dourado da logo */
+    --primary-dark: #8f6f1d;
+    --primary-light: #f7efda;
+    --accent: #d7779d;           /* rosa de contraste */
+    --accent-dark: #b85579;
+    --accent-light: #fbe9ef;
+    --gold: #b8912f;
+    --rose: #d7779d;
+    --dark: #1b1613;
+    --gray: #6b6459;
+    --light-gray: #faf7f1;
+    --white: #ffffff;
+    --border: #e9e1d2;
+    --success: #4caf50;
+    --shadow: 0 10px 40px rgba(35, 27, 14, 0.08);
+    --shadow-hover: 0 20px 50px rgba(184, 145, 47, 0.22);
+    --radius: 16px;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+  section { scroll-margin-top: 92px; }
+  [hidden] { display: none !important; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 100px 0; }
+  .section-alt { background: var(--light-gray); }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 15px auto 0;
+    border-radius: 2px;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--gray);
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #cda446, var(--primary));
+    color: var(--dark);
+    box-shadow: 0 8px 24px rgba(184, 145, 47, 0.35);
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(184, 145, 47, 0.45); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary);
+  }
+
+  .btn-outline:hover { background: var(--primary); color: var(--dark); transform: translateY(-3px); }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: 0.12s; }
+  .delay-2 { transition-delay: 0.24s; }
+  .delay-3 { transition-delay: 0.36s; }
+
+  /* ========== NAVEGAÇÃO ========== */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition);
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+  }
+
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo img { height: 42px; width: auto; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--dark); }
+  .logo-text span { color: var(--primary); }
+
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+
+  .nav-links a {
+    font-weight: 500;
+    font-size: 0.93rem;
+    color: var(--dark);
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: var(--transition);
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a:hover { color: var(--primary); }
+
+  .btn-nav {
+    background: var(--primary);
+    color: var(--dark) !important;
+    padding: 10px 24px !important;
+    border-radius: 50px !important;
+    font-size: 0.9rem !important;
+    box-shadow: 0 6px 16px rgba(184, 145, 47, 0.35);
+  }
+
+  .btn-nav:hover { background: #cda446 !important; transform: translateY(-2px); }
+  .btn-nav::after { display: none; }
+
+  .mobile-menu { display: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; background: none; border: none; }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    padding: 170px 0 100px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #faf6ec 0%, #f7efda 50%, #fdf3ec 100%);
+  }
+
+  .hero-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(184, 145, 47, 0.14);
+    filter: blur(60px);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .shape-1 { width: 500px; height: 500px; top: -100px; left: -100px; }
+  .shape-2 { width: 400px; height: 400px; bottom: -50px; right: -50px; animation-delay: -2s; }
+  .shape-3 { width: 300px; height: 300px; top: 30%; left: 40%; animation-delay: -4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -40px); }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(215,119,157,0.4);
+    color: var(--accent-dark);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.2rem);
+    line-height: 1.08;
+    margin-bottom: 1.4rem;
+    color: var(--dark);
+  }
+
+  .hero-content h1 span { color: var(--accent-dark); font-style: italic; }
+
+  .hero-content > p {
+    font-size: 1.12rem;
+    color: #555;
+    margin-bottom: 2.2rem;
+    max-width: 560px;
+  }
+
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--dark);
+    line-height: 1.1;
+  }
+
+  .hero-stat span { font-size: 0.85rem; color: var(--gray); }
+
+  .hero-media { position: relative; }
+
+  .hero-media::before {
+    content: '';
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 2px solid rgba(184, 145, 47, 0.4);
+    border-radius: 28px;
+    z-index: 0;
+  }
+
+  .hero-media > img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .hero-float {
+    position: absolute;
+    z-index: 2;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: floatY 5s ease-in-out infinite;
+  }
+
+  .hero-float i {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .hero-float strong { display: block; font-size: 0.95rem; line-height: 1.2; }
+  .hero-float span { font-size: 0.75rem; color: var(--gray); }
+
+  .hero-float-1 { top: 6%; right: -6%; animation-delay: -1s; }
+  .hero-float-2 { bottom: 7%; left: -7%; animation-delay: -3s; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ========== MENU / SERVIÇOS ========== */
+  .menu-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0 18px;
+  }
+
+  .search-box { position: relative; flex: 1 1 320px; max-width: 430px; }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 18px 14px 46px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--white);
+    transition: var(--transition);
+  }
+
+  .search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(212,80,135,0.1); }
+  .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  .chip {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--dark);
+    transition: var(--transition);
+  }
+
+  .chip:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+  .chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--dark);
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(184, 145, 47, 0.3);
+  }
+
+  .menu-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto 26px;
+  }
+
+  .menu-count { color: var(--gray); font-size: 0.85rem; }
+
+  .menu-toggle-all {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: var(--transition);
+  }
+
+  .menu-toggle-all:hover { background: var(--primary-light); }
+  .menu-toggle-all i { font-size: 0.75rem; }
+
+  .menu-group {
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 4px 22px 18px;
+    background: var(--white);
+    transition: box-shadow 0.3s;
+  }
+
+  .menu-group:hover { box-shadow: 0 10px 30px rgba(35, 27, 14, 0.05); }
+
+  .menu-group-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0 14px;
+    border: none;
+    border-bottom: 1px dashed #e8ddc4;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+  }
+
+  .menu-group.collapsed .menu-group-head { border-bottom-color: transparent; }
+
+  .menu-group-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .menu-group-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--dark);
+  }
+
+  .menu-group-count {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .menu-chevron {
+    margin-left: 4px;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+  }
+
+  .menu-group.collapsed .menu-chevron { transform: rotate(-90deg); }
+
+  .menu-list {
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 28px;
+  }
+
+  .menu-group.collapsed .menu-list { display: none; }
+
+  .menu-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: var(--dark);
+    transition: var(--transition);
+  }
+
+  .menu-item:hover {
+    border-color: var(--border);
+    box-shadow: 0 8px 22px rgba(184, 145, 47, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .menu-name { font-weight: 500; }
+  .menu-star { color: #d9a520; font-size: 0.68rem; margin-right: 7px; }
+  .menu-dots { flex: 1; border-bottom: 2px dotted #ddcfae; transform: translateY(-4px); min-width: 16px; }
+
+  .menu-price { font-weight: 700; color: var(--primary-dark); white-space: nowrap; font-size: 0.92rem; }
+
+  .menu-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray);
+    background: var(--light-gray);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+
+  .menu-empty i { font-size: 2rem; color: var(--primary); margin-bottom: 14px; display: block; }
+
+  /* ========== GALERIA ========== */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 40px; }
+
+  .gallery-item {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/5;
+    background: var(--light-gray);
+    border: none;
+    padding: 0;
+  }
+
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(27, 22, 19, 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: var(--transition);
+    color: var(--white);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .gallery-overlay i { color: var(--primary); }
+
+  .gallery-item:hover .gallery-overlay, .gallery-item:focus-visible .gallery-overlay { opacity: 1; }
+  .gallery-item:hover img { transform: scale(1.08); }
+
+  /* ========== PLANOS ========== */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px; margin-top: 40px; align-items: stretch; }
+
+  .pricing-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    border: 2px solid var(--border);
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pricing-card.featured { border-color: var(--primary); box-shadow: var(--shadow-hover); }
+
+  .pricing-card:hover { border-color: var(--primary); transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+  .pricing-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-dark);
+    color: var(--white);
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .pricing-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+  .price { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--dark); margin-bottom: 5px; line-height: 1.15; }
+  .price span { font-size: 1rem; color: var(--gray); font-weight: 400; font-family: 'Inter', sans-serif; }
+  .pricing-card > p { color: var(--gray); margin-bottom: 25px; font-size: 0.95rem; }
+  .pricing-features { text-align: left; margin-bottom: 30px; flex: 1; }
+  .pricing-features li { margin-bottom: 10px; font-size: 0.93rem; color: var(--dark); display: flex; align-items: flex-start; gap: 10px; }
+  .pricing-features li i { color: var(--success); margin-top: 4px; }
+
+  /* ========== EQUIPE ========== */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+
+  .team-member {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+
+  .team-member:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+
+  .team-photo { position: relative; height: 300px; overflow: hidden; background: var(--primary-light); }
+  .team-photo img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+  .team-photo .initials {
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--primary);
+    background: linear-gradient(135deg, #fce4ec, #fdf2f8);
+  }
+  .team-member:hover .team-photo img { transform: scale(1.05); }
+
+  .team-social {
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(184, 145, 47, 0.92);
+    transition: var(--transition);
+  }
+
+  .team-member:hover .team-social { bottom: 0; }
+
+  .team-social a {
+    width: 40px; height: 40px;
+    background: var(--white);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--dark);
+    font-size: 1rem;
+    transition: var(--transition);
+  }
+
+  .team-social a:hover { background: var(--dark); color: var(--primary-light); transform: translateY(-3px); }
+
+  .team-info { padding: 24px; text-align: center; }
+  .team-info h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .team-info span { color: var(--accent-dark); font-weight: 600; font-size: 0.88rem; display: block; margin-bottom: 10px; }
+  .team-info p { color: var(--gray); font-size: 0.9rem; }
+
+  /* ========== DEPOIMENTOS ========== */
+  .testimonial-slider { max-width: 900px; margin: 30px auto 0; overflow: hidden; position: relative; }
+
+  .testimonial-track { display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .testimonial-slide {
+    min-width: 100%;
+    padding: 40px 30px;
+    text-align: center;
+    opacity: 0.45;
+    transform: scale(0.92);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .testimonial-slide.active { opacity: 1; transform: scale(1); }
+
+  .testimonial-slide .quote-icon { color: var(--primary); opacity: 0.35; font-size: 2rem; margin-bottom: 18px; }
+
+  .testimonial-slide p {
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    font-style: italic;
+    color: var(--dark);
+    margin-bottom: 25px;
+    line-height: 1.7;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .testimonial-slide .client { font-weight: 600; font-size: 1.05rem; color: var(--accent-dark); }
+  .testimonial-slide .role { font-size: 0.88rem; color: var(--gray); }
+
+  .testimonial-controls { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    padding: 0;
+  }
+
+  .dot.active { background: var(--primary); transform: scale(1.3); }
+
+  /* ========== AGENDAMENTO ========== */
+  .booking {
+    background: linear-gradient(135deg, #211a14 0%, var(--dark) 55%, #2a2118 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: rgba(184, 145, 47, 0.16);
+    border-radius: 50%;
+    filter: blur(40px);
+  }
+
+  .booking .container { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .booking-content h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 15px; }
+  .booking-content > p { opacity: 0.92; margin-bottom: 30px; font-size: 1.05rem; }
+
+  .booking-info { display: flex; gap: 26px; flex-wrap: wrap; }
+
+  .info-item { display: flex; align-items: center; gap: 12px; }
+
+  .info-item i {
+    width: 44px; height: 44px;
+    background: rgba(184, 145, 47, 0.22);
+    color: #e3c575;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .info-item strong { display: block; font-size: 0.98rem; }
+  .info-item span { font-size: 0.85rem; opacity: 0.85; }
+
+  .booking-form {
+    background: var(--white);
+    color: var(--dark);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .booking-form h3 { font-size: 1.5rem; margin-bottom: 25px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { margin-bottom: 18px; position: relative; }
+
+  .form-group label { display: block; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; color: var(--gray); }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: #fafafa;
+    color: var(--dark);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { outline: none; border-color: var(--primary); background: var(--white); }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-group select.pulse { animation: pulseField 1.2s ease; }
+
+  @keyframes pulseField {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212,80,135,0); }
+    35% { box-shadow: 0 0 0 6px rgba(212,80,135,0.25); border-color: var(--primary); }
+  }
+
+  .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+  .checkbox-group input { width: auto; margin-top: 3px; accent-color: var(--primary); }
+  .checkbox-group label { margin-bottom: 0; font-size: 0.88rem; cursor: pointer; color: var(--gray); }
+  .checkbox-group label a { color: var(--primary); text-decoration: underline; }
+
+  /* ========== CONTATO ========== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+
+  .contact-title { font-size: clamp(1.9rem, 4vw, 2.4rem); margin-bottom: 16px; }
+
+  .contact-title::after {
+    content: '';
+    display: block;
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin-top: 15px;
+    border-radius: 2px;
+  }
+
+  .contact-info > p { color: var(--gray); margin: 18px 0 30px; }
+
+  .contact-item { display: flex; gap: 16px; margin-bottom: 22px; align-items: flex-start; }
+
+  .contact-item i {
+    width: 50px; height: 50px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item strong { display: block; color: var(--dark); font-size: 1rem; }
+  .contact-item span, .contact-item a { color: var(--gray); font-size: 0.93rem; }
+  .contact-item a:hover { color: var(--primary); }
+
+  .social-links { display: flex; gap: 14px; margin-top: 30px; }
+
+  .social-links a {
+    width: 46px; height: 46px;
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--dark);
+    font-size: 1.1rem;
+    transition: var(--transition);
+  }
+
+  .social-links a:hover { background: var(--primary); border-color: var(--primary); color: var(--dark); transform: translateY(-4px); }
+
+  .contact-form {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .contact-form h3 { font-size: 1.5rem; margin-bottom: 25px; }
+
+  /* ========== MODAL ========== */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .modal.open { display: flex; }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 8, 14, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1;
+    border: none;
+  }
+
+  .modal-content {
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-hover);
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(0.94) translateY(10px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 38px; height: 38px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    color: var(--gray);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 3;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    border: none;
+  }
+
+  .modal-close:hover { color: var(--white); background: var(--primary); }
+
+  .modal-cat {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .modal-content h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .modal-price { display: block; font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 16px; }
+  .modal-content p { color: var(--gray); margin-bottom: 22px; line-height: 1.7; }
+  .modal-note { font-size: 0.85rem; color: var(--gray); display: flex; gap: 8px; align-items: center; margin-bottom: 22px; }
+
+  /* ========== LIGHTBOX ========== */
+  #lightboxModal { padding: 0; }
+  #lightboxModal .modal-content {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    max-width: 95vw;
+    max-height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  #lightboxImg { max-width: 90vw; max-height: 84vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: var(--transition);
+    z-index: 5;
+    backdrop-filter: blur(6px);
+  }
+
+  .lb-nav:hover { background: var(--primary); border-color: var(--primary); }
+  .lb-prev { left: -62px; }
+  .lb-next { right: -62px; }
+
+  .lb-caption {
+    position: absolute;
+    bottom: -34px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
+  }
+
+  /* ========== FOOTER ========== */
+  footer { background: #171214; color: var(--white); padding: 80px 0 30px; }
+
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+
+  .footer-brand .logo-text { color: var(--white); margin-bottom: 15px; display: inline-block; }
+  .footer-brand p { color: #a89ea2; font-size: 0.93rem; line-height: 1.7; max-width: 280px; }
+
+  .footer-widget h4 { color: var(--white); font-size: 1.15rem; margin-bottom: 24px; position: relative; display: inline-block; }
+
+  .footer-widget h4::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--primary);
+  }
+
+  .footer-widget ul li { margin-bottom: 13px; }
+
+  .footer-widget ul li a, .footer-widget ul li span { color: #a89ea2; font-size: 0.92rem; transition: var(--transition); }
+
+  .footer-widget ul li a:hover { color: var(--primary); padding-left: 5px; }
+  .footer-widget ul li i { margin-right: 8px; color: var(--primary); width: 16px; }
+
+  .footer-bottom {
+    border-top: 1px solid #2e2529;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .footer-bottom p { color: #7d7276; font-size: 0.87rem; }
+
+  /* ========== WHATSAPP FLUTUANTE ========== */
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+
+  .whatsapp-btn {
+    width: 60px; height: 60px;
+    background: #25d366;
+    color: var(--white);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    animation: pulse 2s infinite;
+    transition: var(--transition);
+  }
+
+  .whatsapp-btn:hover { transform: scale(1.1); background: #1ebe57; }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  /* ========== VOLTAR AO TOPO ========== */
+  .back-to-top {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    width: 48px; height: 48px;
+    background: var(--primary);
+    color: var(--dark);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+    box-shadow: 0 6px 16px rgba(184, 145, 47, 0.4);
+    border: none;
+  }
+
+  .back-to-top.show { opacity: 1; visibility: visible; }
+  .back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+  /* ========== ALERTA ========== */
+  .alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    animation: slideDown 0.4s ease;
+  }
+
+  .alert-success { background: #e8f6ee; color: #1c6b3c; border: 1px solid #c3e6cb; }
+  .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+  @keyframes slideDown {
+    from { transform: translateY(-14px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ========== RESPONSIVO ========== */
+  @media (max-width: 992px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 26px 24px 32px;
+      gap: 20px;
+      box-shadow: 0 24px 40px rgba(0,0,0,0.12);
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .nav-links.active { display: flex; }
+    .mobile-menu { display: block; }
+    .hero { padding-top: 140px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 70px; }
+    .hero-media { max-width: 480px; margin: 0 auto; }
+    .hero-float-1 { right: 0; }
+    .hero-float-2 { left: 0; }
+    .booking .container { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+  }
+
+  @media (max-width: 768px) {
+    .section { padding: 70px 0; }
+    .form-row { grid-template-columns: 1fr; }
+    .menu-list { grid-template-columns: 1fr; }
+    .booking-form, .contact-form { padding: 28px 22px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .whatsapp-float { bottom: 18px; right: 18px; }
+    .back-to-top { left: 18px; bottom: 18px; }
+    .hero-stats { gap: 24px; }
+    .hero-float { padding: 10px 12px; }
+    .hero-float strong { font-size: 0.82rem; }
+    .hero-float span { font-size: 0.68rem; }
+    .hero-float i { width: 34px; height: 34px; font-size: 0.9rem; }
+    .modal-content { padding: 30px 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header id="header">
+  <div class="nav-container">
+    <a href="#inicio" class="logo" aria-label="Studio HC - início">
+      <img src="Logo png.png" alt="Studio HC" id="headerLogo">
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#planos">Planos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+      <a href="#agendamento" class="btn btn-primary btn-nav">Agendar</a>
+    </nav>
+
+    <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+  <div class="hero-shapes" aria-hidden="true">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="hero-kicker"><i class="fa-solid fa-sparkles"></i> Beleza &amp; bem-estar</span>
+      <h1 id="heroTitle">Realce sua beleza natural</h1>
+      <p id="heroSubtitle"></p>
+      <div class="hero-buttons">
+        <a href="#agendamento" class="btn btn-primary">Agendar Horário <i class="fa-solid fa-calendar-check"></i></a>
+        <a href="#servicos" class="btn btn-outline">Ver Serviços <i class="fa-solid fa-scissors"></i></a>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="hero-media">
+      <img id="heroImage" src="" alt="Ambiente do Studio HC">
+      <div class="hero-float hero-float-1">
+        <i class="fa-solid fa-star"></i>
+        <div>
+          <strong>Atendimento nota 10</strong>
+          <span>clientes satisfeitas</span>
+        </div>
+      </div>
+      <div class="hero-float hero-float-2">
+        <i class="fa-solid fa-heart"></i>
+        <div>
+          <strong>Feito para você</strong>
+          <span>cuidado personalizado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVIÇOS ==================== -->
+<section class="section" id="servicos">
+  <div class="container">
+    <h2 class="section-title reveal">Nosso Cardápio de Beleza</h2>
+    <p class="section-subtitle reveal">Todos os procedimentos e valores, direto da nossa planilha oficial.</p>
+
+    <div class="menu-toolbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="menuSearch" placeholder="Buscar serviço... ex: mechas, unha, limpeza" aria-label="Buscar serviço">
+      </div>
+      <div class="chips" id="menuChips" role="tablist" aria-label="Filtrar por categoria"></div>
+    </div>
+
+    <div class="menu-meta">
+      <p class="menu-count" id="menuCount"></p>
+      <button class="menu-toggle-all" id="toggleGroups" type="button">
+        <i class="fa-solid fa-chevron-up"></i> Minimizar tudo
+      </button>
+    </div>
+    <div id="menuGroups" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ==================== GALERIA ==================== -->
+<section class="section section-alt" id="galeria" hidden>
+  <div class="container">
+    <h2 class="section-title reveal">Galeria</h2>
+    <p class="section-subtitle reveal">Um pouco do nosso trabalho e do nosso espaço.</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== PLANOS ==================== -->
+<section class="section" id="planos" hidden>
+  <div class="container">
+    <h2 class="section-title reveal">Planos &amp; Assinaturas</h2>
+    <p class="section-subtitle reveal">Escolha o pacote que mais combina com você.</p>
+    <div class="pricing-grid" id="plansGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== EQUIPE ==================== -->
+<section class="section section-alt" id="equipe" hidden>
+  <div class="container">
+    <h2 class="section-title reveal">Conheça nossa Equipe</h2>
+    <p class="section-subtitle reveal">Profissionais qualificados e apaixonados por beleza.</p>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== DEPOIMENTOS ==================== -->
+<section class="section" id="depoimentos" hidden>
+  <div class="container">
+    <h2 class="section-title reveal">O que dizem nossas clientes</h2>
+    <p class="section-subtitle reveal">Avaliações reais de quem já passou por aqui.</p>
+
+    <div class="testimonial-slider">
+      <div class="testimonial-track" id="testimonialTrack"></div>
+    </div>
+
+    <div class="testimonial-controls" id="testimonialDots"></div>
+  </div>
+</section>
+
+<!-- ==================== AGENDAMENTO ==================== -->
+<section class="section booking" id="agendamento">
+  <div class="container">
+    <div class="booking-content reveal">
+      <h2>Agende seu Horário</h2>
+      <p id="bookingNote">Escolha o serviço, data e horário. Ao confirmar, abriremos o WhatsApp para finalizar sua reserva.</p>
+
+      <div class="booking-info" id="bookingInfo"></div>
+    </div>
+
+    <div class="booking-form reveal delay-1">
+      <h3>Reserva Online</h3>
+      <div id="bookingAlert" class="alert alert-success" role="status">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="bookingAlertMsg"></span>
+      </div>
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bkName">Nome completo</label>
+            <input id="bkName" type="text" name="name" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="bkPhone">Telefone / WhatsApp</label>
+            <input id="bkPhone" type="tel" name="phone" placeholder="(11) 99999-9999" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bkService">Serviço</label>
+            <select id="bkService" name="service" required></select>
+          </div>
+          <div class="form-group" id="bkProfessionalGroup">
+            <label for="bkProfessional">Profissional</label>
+            <select id="bkProfessional" name="professional"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bkDate">Data</label>
+            <input id="bkDate" type="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="bkTime">Horário</label>
+            <select id="bkTime" name="time" required>
+              <option value="">Escolha o horário</option>
+              <option>09:00</option><option>10:00</option><option>11:00</option>
+              <option>13:00</option><option>14:00</option><option>15:00</option>
+              <option>16:00</option><option>17:00</option><option>18:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bkObs">Observações</label>
+          <textarea id="bkObs" name="message" placeholder="Alguma observação especial?"></textarea>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" name="terms" id="terms" required>
+          <label for="terms">Concordo com os <a href="#contato">termos de uso</a> e política de privacidade.</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar Agendamento <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTATO ==================== -->
+<section class="section" id="contato">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2 class="contact-title">Entre em Contato</h2>
+        <p>Tem alguma dúvida ou quer saber mais sobre nossos serviços? Mande uma mensagem para nós.</p>
+
+        <div id="contactItems"></div>
+        <div class="social-links" id="socialLinks"></div>
+      </div>
+
+      <div class="contact-form reveal delay-1">
+        <h3>Envie uma mensagem</h3>
+        <div id="contactAlert" class="alert alert-success" role="status">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="contactAlertMsg"></span>
+        </div>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="ctName">Nome</label>
+            <input id="ctName" type="text" name="name" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="ctEmail">E-mail</label>
+            <input id="ctEmail" type="email" name="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="ctSubject">Assunto</label>
+            <input id="ctSubject" type="text" name="subject" placeholder="Sobre o que deseja falar?">
+          </div>
+          <div class="form-group">
+            <label for="ctMessage">Mensagem</label>
+            <textarea id="ctMessage" name="message" placeholder="Digite sua mensagem aqui..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Mensagem <i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo-text">Studio <span>HC</span></a>
+        <p id="footerBrandText"></p>
+      </div>
+
+      <div class="footer-widget">
+        <h4>Rápido</h4>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#agendamento">Agendamento</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-widget">
+        <h4>Contato</h4>
+        <ul id="footerContact"></ul>
+      </div>
+
+      <div class="footer-widget">
+        <h4>Funcionamento</h4>
+        <ul id="footerHours"></ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> Studio HC. Todos os direitos reservados.</p>
+      <p>Feito com <i class="fa-solid fa-heart" style="color:#e25565;"></i> para realçar a sua beleza</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<div class="whatsapp-float">
+  <a href="#" id="whatsappFloat" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Falar no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- Voltar ao topo -->
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Modal de serviço -->
+<div class="modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+  <div class="modal-backdrop" data-close="service"></div>
+  <div class="modal-content">
+    <button class="modal-close" data-close="service" aria-label="Fechar">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Lightbox da galeria -->
+<div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Imagem da galeria">
+  <div class="modal-backdrop" data-close="lightbox"></div>
+  <div class="modal-content">
+    <button class="modal-close" data-close="lightbox" aria-label="Fechar">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lightboxImg" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+</div>
+
+<!-- Configuração e dados padrão (substituídos pelos da planilha quando disponível) -->
+<script src="config.js"></script>
+<script src="dados-padrao.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  //  CONFIGURAÇÃO E ESTADO
+  // ============================================================
+  const SITE = window.SITE_CONFIG || {};
+  const DEFAULTS = window.DADOS_PADRAO || { config: {}, categorias: [], servicos: [], planos: [], equipe: [], depoimentos: [], galeria: [] };
+  const TABS = SITE.TABS || { config: 'config', categorias: 'categorias', servicos: 'servicos', planos: 'planos', equipe: 'equipe', depoimentos: 'depoimentos', galeria: 'galeria' };
+  const CACHE_KEY = 'studiohc_planilha_cache_v1';
+
+  let DATA = null;
+  let CATS = [];
+  let SERVICES_BY_ID = {};
+  const UI = { cat: 'todos', q: '', collapsed: new Set() };
+  let testimonialIndex = 0;
+  let testimonialTimer = null;
+  let lightboxIndex = 0;
+
+  const $ = (sel) => document.querySelector(sel);
+
+  // ============================================================
+  //  UTILITÁRIOS
+  // ============================================================
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function norm(v) {
+    return String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+
+  function isSim(v) {
+    if (v === true) return true;
+    return ['sim', 's', 'yes', 'true', '1', 'x'].includes(norm(v));
+  }
+
+  function formatMoney(p) {
+    const s = String(p == null ? '' : p).trim();
+    if (!s) return 'Consultar';
+    if (/^\d+([.,]\d+)?$/.test(s)) return 'R$ ' + s.replace('.', ',');
+    if (/^r\$/i.test(s) || /consultar|avalia/i.test(s) || /a partir/i.test(s)) return s;
+    return 'R$ ' + s;
+  }
+
+  function parseCSV(text) {
+    text = String(text || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [], field = '', inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += c;
+      } else if (c === '"') {
+        inQuotes = true;
+      } else if (c === ',') {
+        row.push(field); field = '';
+      } else if (c === '\n') {
+        row.push(field); rows.push(row); row = []; field = '';
+      } else if (c !== '\r') {
+        field += c;
+      }
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(v => String(v).trim() !== ''));
+  }
+
+  function rowsToObjects(rows) {
+    if (!rows.length) return [];
+    const headers = rows[0].map(h => String(h).trim());
+    return rows.slice(1).map(r => {
+      const o = {};
+      headers.forEach((h, i) => { if (h) o[h] = String(r[i] == null ? '' : r[i]).trim(); });
+      return o;
+    }).filter(o => Object.values(o).some(v => v !== ''));
+  }
+
+  function configFromRows(rows) {
+    const o = {};
+    rowsToObjects(rows).forEach(r => {
+      const k = (r.chave || '').trim();
+      if (k) o[k] = (r.valor || '').trim();
+    });
+    return o;
+  }
+
+  function digitsOnly(v) { return String(v || '').replace(/\D/g, ''); }
+
+  // Imagem de reserva: nunca aparece o ícone de imagem quebrada
+  const IMG_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#f7efda"/><stop offset="1" stop-color="#fbe9ef"/></linearGradient></defs>' +
+    '<rect width="800" height="800" fill="url(#g)"/>' +
+    '<text x="400" y="390" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#b8912f">Studio HC</text>' +
+    '<text x="400" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#6b6459">imagem em breve</text></svg>'
+  );
+
+  function setupImageFallback() {
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && !img.dataset.fallback) {
+        img.dataset.fallback = '1';
+        img.src = IMG_PLACEHOLDER;
+      }
+    }, true);
+  }
+
+  function formatDateBR(iso) {
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-');
+    return d && m && y ? `${d}/${m}/${y}` : iso;
+  }
+
+  // ============================================================
+  //  DADOS: PADRÃO LOCAL + PLANILHA ONLINE
+  // ============================================================
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function defaultRaw() {
+    return {
+      config: clone(DEFAULTS.config || {}),
+      categorias: clone(DEFAULTS.categorias || []),
+      servicos: clone(DEFAULTS.servicos || []),
+      planos: clone(DEFAULTS.planos || []),
+      equipe: clone(DEFAULTS.equipe || []),
+      depoimentos: clone(DEFAULTS.depoimentos || []),
+      galeria: clone(DEFAULTS.galeria || [])
+    };
+  }
+
+  function readCache() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      return cached && cached.data ? cached.data : null;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(raw) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: raw })); } catch (e) { /* ignora */ }
+  }
+
+  async function fetchTab(tab) {
+    const id = String(SITE.SHEET_ID || '').trim();
+    const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) +
+      '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(tab);
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return parseCSV(await res.text());
+  }
+
+  async function loadFromSheet() {
+    const entries = Object.entries(TABS);
+    const settled = await Promise.allSettled(entries.map(([, tab]) => fetchTab(tab)));
+    const raw = {};
+    let ok = 0;
+    settled.forEach((r, i) => {
+      const key = entries[i][0];
+      if (r.status === 'fulfilled' && r.value.length) {
+        raw[key] = key === 'config' ? configFromRows(r.value) : rowsToObjects(r.value);
+        ok++;
+      }
+    });
+    if (!ok) throw new Error('Nenhuma aba pôde ser lida');
+    return raw;
+  }
+
+  function normalize(raw) {
+    const r = Object.assign(defaultRaw(), raw || {});
+    const cfg = Object.assign({}, DEFAULTS.config || {}, r.config || {});
+
+    const categorias = (r.categorias || []).map(c => ({
+      ordem: parseInt(c.ordem, 10) || 999,
+      nome: String(c.nome || '').trim(),
+      icone: String(c.icone || 'fa-star').trim()
+    })).filter(c => c.nome).sort((a, b) => a.ordem - b.ordem);
+
+    const servicos = (r.servicos || []).map(s => ({
+      id: String(s.id || '').trim(),
+      categoria: String(s.categoria || '').trim(),
+      servico: String(s.servico || '').trim(),
+      preco: String(s.preco || '').trim(),
+      descricao: String(s.descricao || '').trim(),
+      destaque: isSim(s.destaque),
+      ativo: s.ativo === undefined || s.ativo === '' ? true : isSim(s.ativo)
+    })).filter(s => s.servico && s.categoria && s.ativo);
+
+    // Garante que toda categoria usada por um serviço exista
+    servicos.forEach(s => {
+      if (!categorias.some(c => c.nome === s.categoria)) {
+        categorias.push({ ordem: 999, nome: s.categoria, icone: 'fa-star' });
+      }
+    });
+    categorias.sort((a, b) => a.ordem - b.ordem);
+
+    const planos = (r.planos || []).map(p => ({
+      nome: String(p.nome || '').trim(),
+      preco: String(p.preco || '').trim(),
+      periodo: String(p.periodo || '').trim(),
+      descricao: String(p.descricao || '').trim(),
+      itens: String(p.itens || '').split(';').map(i => i.trim()).filter(Boolean),
+      destaque: isSim(p.destaque),
+      ativo: p.ativo === undefined || p.ativo === '' ? true : isSim(p.ativo)
+    })).filter(p => p.nome && p.ativo);
+
+    const equipe = (r.equipe || []).map(m => ({
+      nome: String(m.nome || '').trim(),
+      funcao: String(m.funcao || '').trim(),
+      bio: String(m.bio || '').trim(),
+      foto: String(m.foto || '').trim(),
+      instagram: String(m.instagram || '').trim(),
+      ativo: m.ativo === undefined || m.ativo === '' ? true : isSim(m.ativo)
+    })).filter(m => m.nome && m.ativo);
+
+    const depoimentos = (r.depoimentos || []).map(d => ({
+      nome: String(d.nome || '').trim(),
+      papel: String(d.papel || '').trim(),
+      texto: String(d.texto || '').trim(),
+      ativo: d.ativo === undefined || d.ativo === '' ? true : isSim(d.ativo)
+    })).filter(d => d.texto && d.ativo);
+
+    const galeria = (r.galeria || []).map((g, i) => ({
+      imagem: String(g.imagem || '').trim(),
+      legenda: String(g.legenda || '').trim(),
+      ordem: parseInt(g.ordem, 10) || i + 1,
+      ativo: g.ativo === undefined || g.ativo === '' ? true : isSim(g.ativo)
+    })).filter(g => g.imagem && g.ativo).sort((a, b) => a.ordem - b.ordem);
+
+    return { config: cfg, categorias, servicos, planos, equipe, depoimentos, galeria };
+  }
+
+  // ============================================================
+  //  RENDERIZAÇÃO
+  // ============================================================
+
+  function applyConfig() {
+    const cfg = DATA.config;
+    const marca = cfg.marca || 'Studio HC';
+
+    document.title = marca + ' | Salão de Beleza & Bem-Estar';
+    const sub = cfg.hero_subtitulo || 'Seu espaço de beleza, cuidado e bem-estar.';
+    $('#heroSubtitle').textContent = sub;
+
+    const titulo = esc(cfg.hero_titulo || 'Realce sua beleza natural');
+    const destaque = esc(cfg.hero_destaque || '');
+    $('#heroTitle').innerHTML = destaque && titulo.includes(destaque)
+      ? titulo.replace(destaque, '<span>' + destaque + '</span>')
+      : titulo;
+
+    const heroImg = $('#heroImage');
+    if (cfg.hero_imagem) { heroImg.src = cfg.hero_imagem; heroImg.hidden = false; }
+    else heroImg.hidden = true;
+
+    $('#heroStats').innerHTML = [
+      ['<strong>' + DATA.servicos.length + '+</strong><span>procedimentos</span>'],
+      ['<strong>' + DATA.categorias.filter(c => DATA.servicos.some(s => s.categoria === c.nome)).length + '</strong><span>áreas de beleza</span>'],
+      ['<strong>9h–19h</strong><span>atendimento</span>']
+    ].map(([html]) => '<div class="hero-stat">' + html + '</div>').join('');
+
+    // Contato
+    const wa = digitsOnly(cfg.whatsapp);
+    const floatBtn = $('#whatsappFloat');
+    if (wa.length >= 10) {
+      floatBtn.href = 'https://wa.me/' + wa;
+      floatBtn.parentElement.hidden = false;
+    } else {
+      floatBtn.parentElement.hidden = true;
+    }
+
+    const contato = [];
+    if (cfg.telefone) contato.push(['fa-phone', 'Telefone', '<a href="tel:' + esc(digitsOnly(cfg.telefone).replace(/^/, '+')) + '">' + esc(cfg.telefone) + '</a>']);
+    if (cfg.email) contato.push(['fa-envelope', 'E-mail', '<a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>']);
+    if (cfg.endereco) contato.push(['fa-location-dot', 'Endereço', cfg.mapa_url
+      ? '<a href="' + esc(cfg.mapa_url) + '" target="_blank" rel="noopener">' + esc(cfg.endereco) + '</a>'
+      : esc(cfg.endereco)]);
+
+    $('#contactItems').innerHTML = contato.map(([icon, label, value]) =>
+      '<div class="contact-item"><i class="fa-solid ' + icon + '"></i><div><strong>' + label + '</strong>' + value + '</div></div>'
+    ).join('');
+
+    $('#footerContact').innerHTML = contato.map(([icon, , value]) =>
+      '<li><i class="fa-solid ' + icon + '"></i>' + value + '</li>'
+    ).join('');
+
+    const redes = [
+      ['instagram', 'fa-brands fa-instagram', 'Instagram'],
+      ['facebook', 'fa-brands fa-facebook-f', 'Facebook'],
+      ['tiktok', 'fa-brands fa-tiktok', 'TikTok']
+    ].filter(([key]) => cfg[key] && cfg[key] !== '#');
+
+    $('#socialLinks').innerHTML = redes.map(([key, icon, label]) =>
+      '<a href="' + esc(cfg[key]) + '" target="_blank" rel="noopener" aria-label="' + label + '"><i class="' + icon + '"></i></a>'
+    ).join('');
+    $('#socialLinks').hidden = !redes.length;
+
+    $('#bookingNote').textContent = cfg.aviso_agendamento || 'Escolha o serviço, data e horário. Ao confirmar, abriremos o WhatsApp para finalizar sua reserva.';
+
+    $('#bookingInfo').innerHTML = [
+      ['fa-clock', 'Funcionamento', cfg.horario_semana],
+      ['fa-phone', 'Telefone', cfg.telefone],
+      ['fa-location-dot', 'Endereço', cfg.endereco]
+    ].filter(([,, v]) => v).map(([icon, label, value]) =>
+      '<div class="info-item"><i class="fa-solid ' + icon + '"></i><div><strong>' + esc(label) + '</strong><span>' + esc(value) + '</span></div></div>'
+    ).join('');
+
+    $('#footerBrandText').textContent = cfg.rodape_texto || '';
+    $('#footerHours').innerHTML = [
+      cfg.horario_semana, cfg.horario_sabado, cfg.horario_domingo
+    ].filter(Boolean).map(h => '<li><i class="fa-regular fa-clock"></i>' + esc(h) + '</li>').join('');
+
+    $('#footerYear').textContent = new Date().getFullYear();
+
+    // Data mínima do agendamento
+    $('#bkDate').min = new Date().toISOString().split('T')[0];
+  }
+
+  function renderMenu() {
+    const cats = DATA.categorias.filter(c => DATA.servicos.some(s => s.categoria === c.nome));
+    if (UI.cat !== 'todos' && !cats.some(c => c.nome === UI.cat)) UI.cat = 'todos';
+
+    $('#menuChips').innerHTML =
+      '<button class="chip' + (UI.cat === 'todos' ? ' active' : '') + '" data-cat="todos" role="tab" aria-selected="' + (UI.cat === 'todos') + '">Todos</button>' +
+      cats.map(c => '<button class="chip' + (UI.cat === c.nome ? ' active' : '') + '" data-cat="' + esc(c.nome) + '" role="tab" aria-selected="' + (UI.cat === c.nome) + '">' + esc(c.nome) + '</button>').join('');
+
+    renderMenuList();
+  }
+
+  function renderMenuList() {
+    const q = norm(UI.q);
+    const filtered = DATA.servicos.filter(s =>
+      (UI.cat === 'todos' || s.categoria === UI.cat) &&
+      (!q || norm(s.servico).includes(q) || norm(s.categoria).includes(q))
+    );
+
+    $('#menuCount').textContent = filtered.length === 1
+      ? '1 procedimento encontrado'
+      : filtered.length + ' procedimentos' + (q ? ' encontrados' : ' disponíveis');
+
+    if (!filtered.length) {
+      $('#menuGroups').innerHTML =
+        '<div class="menu-empty"><i class="fa-solid fa-magnifying-glass"></i>' +
+        '<strong>Nenhum serviço encontrado</strong><br>Tente outra busca ou escolha outra categoria.</div>';
+      return;
+    }
+
+    const grupos = DATA.categorias
+      .map(c => ({ cat: c, itens: filtered.filter(s => s.categoria === c.nome) }))
+      .filter(g => g.itens.length);
+
+    const buscando = !!q;
+    $('#toggleGroups').hidden = buscando;
+
+    $('#menuGroups').innerHTML = grupos.map((g, gi) => {
+      const recolhido = !buscando && UI.collapsed.has(g.cat.nome);
+      return '<div class="menu-group' + (recolhido ? ' collapsed' : '') + '" data-group="' + esc(g.cat.nome) + '">' +
+        '<button class="menu-group-head" type="button" data-toggle-cat="' + esc(g.cat.nome) + '" aria-expanded="' + (!recolhido) + '" aria-controls="grupo-' + gi + '">' +
+          '<span class="menu-group-icon"><i class="fa-solid ' + esc(g.cat.icone) + '"></i></span>' +
+          '<span class="menu-group-title">' + esc(g.cat.nome) + '</span>' +
+          '<span class="menu-group-count">' + g.itens.length + '</span>' +
+          '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
+        '</button>' +
+        '<div class="menu-list" id="grupo-' + gi + '">' +
+          g.itens.map(s =>
+            '<button class="menu-item" data-service="' + esc(s.id) + '" aria-label="Detalhes de ' + esc(s.servico) + '">' +
+              '<span class="menu-name">' + (s.destaque ? '<i class="fa-solid fa-star menu-star" title="Destaque"></i>' : '') + esc(s.servico) + '</span>' +
+              '<span class="menu-dots" aria-hidden="true"></span>' +
+              '<span class="menu-price">' + esc(formatMoney(s.preco)) + '</span>' +
+            '</button>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    updateToggleAllLabel();
+  }
+
+  function updateToggleAllLabel() {
+    const grupos = Array.from(document.querySelectorAll('.menu-group'));
+    const todosRecolhidos = grupos.length > 0 && grupos.every(g => g.classList.contains('collapsed'));
+    $('#toggleGroups').innerHTML = todosRecolhidos
+      ? '<i class="fa-solid fa-chevron-down"></i> Expandir tudo'
+      : '<i class="fa-solid fa-chevron-up"></i> Minimizar tudo';
+  }
+
+  function toggleCat(nome) {
+    if (UI.collapsed.has(nome)) UI.collapsed.delete(nome);
+    else UI.collapsed.add(nome);
+
+    const grupo = Array.from(document.querySelectorAll('.menu-group')).find(g => g.dataset.group === nome);
+    if (grupo) {
+      const recolhido = UI.collapsed.has(nome);
+      grupo.classList.toggle('collapsed', recolhido);
+      grupo.querySelector('.menu-group-head').setAttribute('aria-expanded', String(!recolhido));
+    }
+    updateToggleAllLabel();
+  }
+
+  function toggleAllGroups() {
+    const grupos = Array.from(document.querySelectorAll('.menu-group'));
+    if (!grupos.length) return;
+    const recolher = !grupos.every(g => g.classList.contains('collapsed'));
+    grupos.forEach(g => {
+      const nome = g.dataset.group;
+      if (recolher) UI.collapsed.add(nome);
+      else UI.collapsed.delete(nome);
+      g.classList.toggle('collapsed', recolher);
+      g.querySelector('.menu-group-head').setAttribute('aria-expanded', String(!recolher));
+    });
+    updateToggleAllLabel();
+  }
+
+  function renderPlans() {
+    const section = $('#planos');
+    if (!DATA.planos.length) { section.hidden = true; return; }
+    section.hidden = false;
+
+    $('#plansGrid').innerHTML = DATA.planos.map((p, i) =>
+      '<div class="pricing-card' + (p.destaque ? ' featured' : '') + ' reveal' + (i === 1 ? ' delay-1' : i === 2 ? ' delay-2' : '') + '">' +
+        (p.destaque ? '<div class="pricing-badge">Mais Popular</div>' : '') +
+        '<h3>' + esc(p.nome) + '</h3>' +
+        '<div class="price">' + esc(formatMoney(p.preco)) + (p.periodo ? '<span>' + esc(p.periodo) + '</span>' : '') + '</div>' +
+        (p.descricao ? '<p>' + esc(p.descricao) + '</p>' : '') +
+        '<ul class="pricing-features">' + p.itens.map(it => '<li><i class="fa-solid fa-check"></i> ' + esc(it) + '</li>').join('') + '</ul>' +
+        '<a href="#agendamento" class="btn ' + (p.destaque ? 'btn-primary' : 'btn-outline') + '">Escolher Plano</a>' +
+      '</div>'
+    ).join('');
+    observeReveals();
+  }
+
+  function renderTeam() {
+    const section = $('#equipe');
+    if (!DATA.equipe.length) { section.hidden = true; return; }
+    section.hidden = false;
+
+    $('#teamGrid').innerHTML = DATA.equipe.map((m, i) => {
+      const iniciais = m.nome.split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
+      return '<div class="team-member reveal' + (i === 1 ? ' delay-1' : i === 2 ? ' delay-2' : '') + '">' +
+        '<div class="team-photo">' +
+          (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nome) + '" loading="lazy">' : '<div class="initials">' + esc(iniciais) + '</div>') +
+          (m.instagram ? '<div class="team-social"><a href="' + esc(m.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram de ' + esc(m.nome) + '"><i class="fa-brands fa-instagram"></i></a></div>' : '') +
+        '</div>' +
+        '<div class="team-info"><h3>' + esc(m.nome) + '</h3><span>' + esc(m.funcao) + '</span>' + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') + '</div>' +
+      '</div>';
+    }).join('');
+    observeReveals();
+  }
+
+  function renderTestimonials() {
+    const section = $('#depoimentos');
+    if (!DATA.depoimentos.length) { section.hidden = true; return; }
+    section.hidden = false;
+
+    $('#testimonialTrack').innerHTML = DATA.depoimentos.map((t, i) =>
+      '<div class="testimonial-slide' + (i === 0 ? ' active' : '') + '">' +
+        '<div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>' +
+        '<p>"' + esc(t.texto) + '"</p>' +
+        '<div class="client">' + esc(t.nome) + '</div>' +
+        (t.papel ? '<div class="role">' + esc(t.papel) + '</div>' : '') +
+      '</div>'
+    ).join('');
+
+    $('#testimonialDots').innerHTML = DATA.depoimentos.map((t, i) =>
+      '<button class="dot' + (i === 0 ? ' active' : '') + '" data-slide="' + i + '" aria-label="Depoimento ' + (i + 1) + '"></button>'
+    ).join('');
+    $('#testimonialDots').hidden = DATA.depoimentos.length < 2;
+
+    testimonialIndex = 0;
+    if (testimonialTimer) clearInterval(testimonialTimer);
+    if (DATA.depoimentos.length > 1) {
+      testimonialTimer = setInterval(() => goToSlide(testimonialIndex + 1), 6000);
+    }
+  }
+
+  function goToSlide(index) {
+    const total = DATA.depoimentos.length;
+    if (!total) return;
+    testimonialIndex = ((index % total) + total) % total;
+    $('#testimonialTrack').style.transform = 'translateX(-' + (testimonialIndex * 100) + '%)';
+    document.querySelectorAll('.testimonial-slide').forEach((s, i) => s.classList.toggle('active', i === testimonialIndex));
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === testimonialIndex));
+  }
+
+  function renderGallery() {
+    const section = $('#galeria');
+    if (!DATA.galeria.length) { section.hidden = true; return; }
+    section.hidden = false;
+
+    $('#galleryGrid').innerHTML = DATA.galeria.map((g, i) =>
+      '<button class="gallery-item reveal" data-gallery="' + i + '" aria-label="Ampliar imagem: ' + esc(g.legenda || 'Galeria') + '">' +
+        '<img src="' + esc(g.imagem) + '" alt="' + esc(g.legenda || 'Trabalho do Studio HC') + '" loading="lazy">' +
+        '<span class="gallery-overlay"><i class="fa-solid fa-expand fa-2x"></i>' + (g.legenda ? esc(g.legenda) : '') + '</span>' +
+      '</button>'
+    ).join('');
+    observeReveals();
+  }
+
+  function renderBooking() {
+    const select = $('#bkService');
+    const grupos = DATA.categorias
+      .map(c => ({ cat: c, itens: DATA.servicos.filter(s => s.categoria === c.nome) }))
+      .filter(g => g.itens.length);
+
+    select.innerHTML = '<option value="">Escolha um serviço</option>' + grupos.map(g =>
+      '<optgroup label="' + esc(g.cat.nome) + '">' +
+        g.itens.map(s => '<option value="' + esc(s.id) + '">' + esc(s.servico) + ' - ' + esc(formatMoney(s.preco)) + '</option>').join('') +
+      '</optgroup>'
+    ).join('');
+
+    const prof = $('#bkProfessional');
+    const group = $('#bkProfessionalGroup');
+    if (DATA.equipe.length) {
+      prof.innerHTML = '<option value="">Sem preferência</option>' +
+        DATA.equipe.map(m => '<option>' + esc(m.nome) + (m.funcao ? ' - ' + esc(m.funcao) : '') + '</option>').join('');
+      group.hidden = false;
+    } else {
+      group.hidden = true;
+    }
+  }
+
+  function syncNavVisibility() {
+    [['planos', '#planos'], ['galeria', '#galeria'], ['equipe', '#equipe'], ['depoimentos', '#depoimentos']].forEach(([id, href]) => {
+      const sec = document.getElementById(id);
+      const link = document.querySelector('.nav-links a[href="' + href + '"]');
+      if (link && sec) link.hidden = sec.hidden;
+    });
+  }
+
+  function renderAll(raw) {
+    DATA = normalize(raw);
+    CATS = DATA.categorias;
+    SERVICES_BY_ID = {};
+    DATA.servicos.forEach(s => { SERVICES_BY_ID[s.id] = s; });
+
+    applyConfig();
+    renderMenu();
+    renderPlans();
+    renderTeam();
+    renderTestimonials();
+    renderGallery();
+    renderBooking();
+    syncNavVisibility();
+  }
+
+  // ============================================================
+  //  MODAIS
+  // ============================================================
+
+  function openService(id) {
+    const s = SERVICES_BY_ID[id];
+    if (!s) return;
+
+    $('#modalContent').innerHTML =
+      '<span class="modal-cat">' + esc(s.categoria) + '</span>' +
+      '<h3 id="serviceModalTitle">' + esc(s.servico) + '</h3>' +
+      '<span class="modal-price">' + esc(formatMoney(s.preco)) + '</span>' +
+      (s.descricao ? '<p>' + esc(s.descricao) + '</p>' : '') +
+      '<div class="modal-note"><i class="fa-solid fa-circle-info"></i> Valores e disponibilidade podem variar. Confirme no agendamento.</div>' +
+      '<button class="btn btn-primary" id="modalBookBtn" style="width:100%;">Agendar este Serviço <i class="fa-solid fa-calendar-check"></i></button>';
+
+    $('#serviceModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('#modalBookBtn').addEventListener('click', () => {
+      closeService();
+      $('#bkService').value = id;
+      $('#bkService').classList.add('pulse');
+      setTimeout(() => $('#bkService').classList.remove('pulse'), 1300);
+      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  function closeService() {
+    $('#serviceModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showLightbox(i) {
+    const total = DATA.galeria.length;
+    if (!total) return;
+    lightboxIndex = ((i % total) + total) % total;
+    const g = DATA.galeria[lightboxIndex];
+    const big = g.imagem.replace(/([?&])w=\d+/, '$1w=1400');
+    $('#lightboxImg').src = big;
+    $('#lightboxImg').alt = g.legenda || 'Trabalho do Studio HC';
+    $('#lbCaption').textContent = g.legenda || '';
+  }
+
+  function openLightbox(i) {
+    showLightbox(i);
+    $('#lightboxModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    $('#lightboxModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ============================================================
+  //  FORMULÁRIOS
+  // ============================================================
+
+  function showAlert(el, msg, ms) {
+    el.querySelector('span').textContent = msg;
+    el.style.display = 'flex';
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => { el.style.display = 'none'; }, ms || 6000);
+  }
+
+  function setupForms() {
+    $('#bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const cfg = DATA.config;
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.innerHTML;
+
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando...';
+      btn.disabled = true;
+
+      const servicoTexto = form.service.selectedOptions[0] ? form.service.selectedOptions[0].textContent : '';
+      const linhas = [
+        'Olá! Gostaria de agendar um horário no ' + (cfg.marca || 'Studio HC') + '. ✨',
+        'Nome: ' + fd.get('name'),
+        'Telefone: ' + fd.get('phone'),
+        'Serviço: ' + servicoTexto,
+        fd.get('professional') ? 'Profissional: ' + fd.get('professional') : '',
+        'Data: ' + formatDateBR(fd.get('date')) + ' às ' + fd.get('time'),
+        fd.get('message') ? 'Observações: ' + fd.get('message') : ''
+      ].filter(Boolean);
+
+      setTimeout(() => {
+        const wa = digitsOnly(cfg.whatsapp);
+        if (wa.length >= 10) {
+          window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
+          showAlert($('#bookingAlert'), 'Solicitação pronta! Abrimos o WhatsApp para você confirmar o horário. 💖');
+        } else {
+          showAlert($('#bookingAlert'), 'Agendamento enviado! Entraremos em contato para confirmar.');
+        }
+        btn.innerHTML = original;
+        btn.disabled = false;
+        form.reset();
+        $('#bkDate').min = new Date().toISOString().split('T')[0];
+      }, 900);
+    });
+
+    $('#contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const cfg = DATA.config;
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.innerHTML;
+
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        if (cfg.email) {
+          const assunto = fd.get('subject') || 'Contato pelo site';
+          const corpo = 'Nome: ' + fd.get('name') + '\nE-mail: ' + fd.get('email') + '\n\n' + fd.get('message');
+          window.location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+          showAlert($('#contactAlert'), 'Abrindo seu aplicativo de e-mail para enviar a mensagem...');
+        } else {
+          showAlert($('#contactAlert'), 'Mensagem registrada! Obrigado pelo contato.');
+        }
+        btn.innerHTML = original;
+        btn.disabled = false;
+        form.reset();
+      }, 700);
+    });
+  }
+
+  // ============================================================
+  //  INTERAÇÕES GERAIS
+  // ============================================================
+
+  let revealObserver = null;
+
+  function observeReveals() {
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('active'); revealObserver.unobserve(en.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    }
+    document.querySelectorAll('.reveal:not(.active)').forEach(el => revealObserver.observe(el));
+  }
+
+  function setupNav() {
+    const header = $('#header');
+    const btnTop = $('#backToTop');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+      btnTop.classList.toggle('show', window.scrollY > 300);
+    }, { passive: true });
+
+    btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const mobile = $('#mobileMenu');
+    const links = $('#navLinks');
+    mobile.addEventListener('click', () => {
+      const open = links.classList.toggle('active');
+      mobile.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+      mobile.setAttribute('aria-expanded', open);
+    });
+
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('active');
+      mobile.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      mobile.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  function setupEvents() {
+    // Filtros e busca
+    $('#menuChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cat]');
+      if (!chip) return;
+      UI.cat = chip.dataset.cat;
+      renderMenu();
+    });
+
+    let searchTimer;
+    $('#menuSearch').addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      const v = e.target.value;
+      searchTimer = setTimeout(() => { UI.q = v; renderMenuList(); }, 120);
+    });
+
+    // Acordeão dos grupos + abrir serviço
+    $('#menuGroups').addEventListener('click', (e) => {
+      const head = e.target.closest('[data-toggle-cat]');
+      if (head) { toggleCat(head.dataset.toggleCat); return; }
+      const item = e.target.closest('[data-service]');
+      if (item) openService(item.dataset.service);
+    });
+
+    $('#toggleGroups').addEventListener('click', toggleAllGroups);
+
+    // Galeria
+    $('#galleryGrid').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-gallery]');
+      if (item) openLightbox(parseInt(item.dataset.gallery, 10));
+    });
+
+    $('#lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex - 1); });
+    $('#lbNext').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex + 1); });
+
+    // Dots do carrossel
+    $('#testimonialDots').addEventListener('click', (e) => {
+      const dot = e.target.closest('[data-slide]');
+      if (dot) goToSlide(parseInt(dot.dataset.slide, 10));
+    });
+
+    // Fechar modais
+    document.querySelectorAll('[data-close]').forEach(el => {
+      el.addEventListener('click', () => el.dataset.close === 'service' ? closeService() : closeLightbox());
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeService(); closeLightbox(); }
+      if ($('#lightboxModal').classList.contains('open')) {
+        if (e.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+        if (e.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+      }
+    });
+  }
+
+  // ============================================================
+  //  INICIALIZAÇÃO
+  // ============================================================
+
+  async function init() {
+    setupImageFallback();
+    setupNav();
+    setupEvents();
+    setupForms();
+    observeReveals();
+
+    // 1) Primeira pintura: cache da planilha ou dados padrão locais
+    const cached = readCache();
+    renderAll(cached || defaultRaw());
+
+    // 2) Se a planilha estiver configurada, busca a versão mais recente
+    const sheetId = String(SITE.SHEET_ID || '').trim();
+    if (!sheetId) {
+      console.info('[Studio HC] Planilha online não configurada. Usando dados locais. Veja o README para conectar.');
+      return;
+    }
+
+    try {
+      const raw = await loadFromSheet();
+      writeCache(raw);
+      const merged = Object.assign(defaultRaw(), raw);
+      renderAll(merged);
+      console.info('[Studio HC] Dados atualizados da planilha.');
+    } catch (err) {
+      console.warn('[Studio HC] Não foi possível carregar a planilha; mantendo dados locais/cache.', err);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body>
+</html>

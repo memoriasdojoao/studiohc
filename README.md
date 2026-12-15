@@ -1,0 +1,149 @@
+# Studio HC - Site + Planilha
+
+Site do salão **Studio HC** (Rio Negro - PR) alimentado por uma planilha do Google.
+Atualizou a planilha? Todos veem a mudança ao recarregar o site. Sem programar.
+
+---
+
+## Arquivos do projeto
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | O site (design, textos estruturais e lógica) |
+| `config.js` | Onde vai o ID da planilha do Google |
+| `dados-padrao.js` | Cópia local do cardápio (gerada do script), usada se a planilha não carregar |
+| `planilha/StudioHC-Cardapio.xlsx` | A planilha pronta para importar no Google Sheets |
+| `planilha/*.csv` | As mesmas abas em CSV |
+| `planilha/gerar_planilha.py` | Regenera a planilha e o `dados-padrao.js` a partir dos dados |
+| `imagens/` | Fotos usadas no site |
+| Logos (`*.png` / `*.JPG`) | Identidade visual do Studio HC |
+
+---
+
+## 1. Ver o site no seu computador
+
+Abra `index.html` no navegador. Para tudo funcionar igual à versão publicada,
+o ideal é servir a pasta:
+
+```bash
+cd "Studio HC"
+python3 -m http.server 8080
+# abra http://localhost:8080
+```
+
+---
+
+## 2. Conectar a planilha
+
+O site já está conectado à planilha **"site"**:
+`https://docs.google.com/spreadsheets/d/1DSDMVJa_4yscBQt-PfJZIhTJgQhRFQopYO2OcZVQ1f0/edit`
+
+O ID dela está em `config.js`:
+
+```js
+SHEET_ID: "1DSDMVJa_4yscBQt-PfJZIhTJgQhRFQopYO2OcZVQ1f0"
+```
+
+### Preencher a planilha (uma vez)
+
+A planilha está vazia no momento. Para carregar as abas:
+
+1. Baixe/abra `planilha/StudioHC-Cardapio.xlsx`.
+2. No Google Sheets ("site"): **Arquivo > Importar > Enviar** esse arquivo.
+3. Em "Importar dados", escolha **Substituir planilha** (isso cria as abas `config`, `categorias`, `servicos`, `planos`, `equipe`, `depoimentos`, `galeria`).
+4. Pronto: o site passa a ler tudo de lá.
+
+> Dica: a aba **LEIA-ME** dentro da planilha repete essas instruções.
+
+### Quem pode editar
+
+- **Todos ver o site**: a planilha precisa estar como "Qualquer pessoa com o link pode ver" (já está pública para leitura).
+- **Qualquer um alterar** (como você pediu): **Compartilhar > Acesso geral > Qualquer pessoa com o link > Editor**.
+  ⚠️ Atenção: como editor, qualquer pessoa com o link muda preços e textos. Se quiser mais segurança,
+  deixe público só como **Leitor** e adicione as pessoas da equipe como editores por e-mail.
+
+### Depois de editar
+
+Recarregue o site. O site busca a planilha a cada visita (com cache local de segurança
+caso a internet caia). O Google pode demorar alguns segundos para publicar a alteração.
+
+---
+
+## 3. Como a planilha funciona
+
+Não renomeie as abas nem os cabeçalhos. Regras rápidas:
+
+- `SIM` / `NAO` nas colunas de destaque e ativo.
+- `ativo = NAO` esconde o item do site.
+- Aba `planos` > coluna `itens`: separe cada item com **ponto e vírgula** (`;`).
+- Preço: pode escrever `R$ 120`, `a partir de R$ 180`, `R$ 60/70` ou `Consultar`.
+- Foto: use `imagens/arquivo.jpg` (foto local) ou o link completo de uma imagem na internet.
+  Se uma imagem falhar, o site mostra um cartão dourado "imagem em breve" - nunca o ícone quebrado.
+
+### Abas
+
+| Aba | O que controla |
+|---|---|
+| `config` | Nome, título da capa, telefone, WhatsApp, endereço, horários, Instagram, textos |
+| `categorias` | Grupos do cardápio (ordem, nome e ícone) |
+| `servicos` | Cardápio completo: categoria, serviço, preço, descrição, destaque, ativo |
+| `planos` | Planos/assinaturas exibidos na seção Planos |
+| `equipe` | Profissionais (nome, função, bio, foto, Instagram) |
+| `depoimentos` | Avaliações exibidas no carrossel |
+| `galeria` | Fotos da galeria e legenda |
+
+---
+
+## 4. Conteúdo real x conteúdo de exemplo
+
+Já veio do Google Maps (fonte real):
+
+- Endereço: Av. Saturnino Olinto, 1851 - Campo do Gado, Rio Negro - PR
+- Telefone/WhatsApp: (47) 99953-4708
+- Instagram: https://www.instagram.com/studiohcesthetichair/
+- Nota: 4,9 (82 avaliações)
+- Horários: Ter a Sex 9h-18h30 · Sáb 8h30-17h · Dom e Seg fechado
+- 4 depoimentos reais de clientes
+
+Ainda são **exemplos** (revise na planilha antes de publicar):
+
+- `planos` (Básico/Premium/VIP)
+- `equipe` (nomes, bios e fotos ilustrativas)
+- `galeria` e foto da capa (fotos de banco de imagens em `imagens/`)
+- `email` (vazio - preencha se tiver)
+
+---
+
+## 5. Identidade visual
+
+- **Dourado (cor da logo):** `#b8912f`
+- **Rosa de contraste:** `#d7779d`
+- **Escuro:** `#1b1613` · **Creme:** `#faf7f1`
+
+As cores ficam nas variáveis CSS no topo de `index.html` (`:root`).
+
+---
+
+## 6. Publicar o site
+
+Qualquer hospedagem estática funciona:
+
+- **Netlify**: arraste a pasta do projeto em app.netlify.com/drop
+- **Vercel**: `vercel` na pasta, ou importe o repositório
+- **GitHub Pages**: suba os arquivos no repositório e ative o Pages
+
+Depois de publicado, o link do site fica valendo para todos - com a planilha
+atualizando o conteúdo.
+
+---
+
+## 7. Regenerar a planilha (opcional, para quem mexe no código)
+
+Editou os dados em `planilha/gerar_planilha.py`?
+
+```bash
+pip3 install openpyxl
+python3 planilha/gerar_planilha.py
+```
+
+Isso regrava os CSV, o XLSX e o `dados-padrao.js`.
