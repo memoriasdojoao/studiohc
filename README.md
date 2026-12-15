@@ -16,6 +16,8 @@ Atualizou a planilha? Todos veem a mudança ao recarregar o site. Sem programar.
 | `planilha/*.csv` | As mesmas abas em CSV |
 | `planilha/gerar_planilha.py` | Regenera a planilha e o `dados-padrao.js` a partir dos dados |
 | `imagens/` | Fotos usadas no site |
+| `.github/workflows/pages.yml` | Publica o site no GitHub Pages a cada envio |
+| `.nojekyll` | Faz o GitHub Pages servir os arquivos sem processar |
 | Logos (`*.png` / `*.JPG`) | Identidade visual do Studio HC |
 
 ---
@@ -36,20 +38,20 @@ python3 -m http.server 8080
 ## 2. Conectar a planilha
 
 O site já está conectado à planilha **"site"**:
-`https://docs.google.com/spreadsheets/d/1DSDMVJa_4yscBQt-PfJZIhTJgQhRFQopYO2OcZVQ1f0/edit`
+`https://docs.google.com/spreadsheets/d/1e82kuB_NdIZpR7hKWEJZRmzfvfMUz1Hg00Rg1ztGw1I/edit`
 
 O ID dela está em `config.js`:
 
 ```js
-SHEET_ID: "1DSDMVJa_4yscBQt-PfJZIhTJgQhRFQopYO2OcZVQ1f0"
+SHEET_ID: "1e82kuB_NdIZpR7hKWEJZRmzfvfMUz1Hg00Rg1ztGw1I"
 ```
 
 ### Preencher a planilha (uma vez)
 
-A planilha está vazia no momento. Para carregar as abas:
+A planilha já está preenchida. Se um dia precisar recriar as abas:
 
 1. Baixe/abra `planilha/StudioHC-Cardapio.xlsx`.
-2. No Google Sheets ("site"): **Arquivo > Importar > Enviar** esse arquivo.
+2. No Google Sheets: **Arquivo > Importar > Enviar** esse arquivo.
 3. Em "Importar dados", escolha **Substituir planilha** (isso cria as abas `config`, `categorias`, `servicos`, `planos`, `equipe`, `depoimentos`, `galeria`).
 4. Pronto: o site passa a ler tudo de lá.
 
@@ -128,13 +130,36 @@ As cores ficam nas variáveis CSS no topo de `index.html` (`:root`).
 
 ---
 
-## 6. Publicar o site
+## 6. Publicar no GitHub (GitHub Pages)
 
-Qualquer hospedagem estática funciona:
+O projeto já vem com o workflow `.github/workflows/pages.yml`, que publica o site
+automaticamente a cada envio para a branch `main`.
+
+1. Crie um repositório no GitHub (ex.: `studio-hc-site`), público.
+2. Envie todos os arquivos desta pasta para o repositório.
+   Pelo site do GitHub: **Add file > Upload files**, arraste tudo (incluindo as pastas
+   `imagens`, `planilha` e `.github`) e clique em **Commit changes**.
+   Pelo terminal:
+   ```bash
+   git init
+   git add .
+   git commit -m "Site Studio HC"
+   git branch -M main
+   git remote add origin https://github.com/SEU-USUARIO/studio-hc-site.git
+   git push -u origin main
+   ```
+3. No repositório: **Settings > Pages > Source** e escolha **GitHub Actions**.
+4. O workflow "Publicar site" roda sozinho e o site fica em
+   `https://SEU-USUARIO.github.io/studio-hc-site/`.
+
+> Se preferir sem Actions: em **Settings > Pages > Source** escolha
+> "Deploy from a branch" > `main` > `/ (root)`. O arquivo `.nojekyll` já está
+> incluído para o Pages servir tudo sem processar.
+
+### Outras hospedagens
 
 - **Netlify**: arraste a pasta do projeto em app.netlify.com/drop
 - **Vercel**: `vercel` na pasta, ou importe o repositório
-- **GitHub Pages**: suba os arquivos no repositório e ative o Pages
 
 Depois de publicado, o link do site fica valendo para todos - com a planilha
 atualizando o conteúdo.

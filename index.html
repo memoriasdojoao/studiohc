@@ -1576,7 +1576,7 @@
   async function fetchTab(tab) {
     const id = String(SITE.SHEET_ID || '').trim();
     const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) +
-      '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(tab);
+      '/gviz/tq?tqx=out:csv&headers=0&sheet=' + encodeURIComponent(tab);
     const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return parseCSV(await res.text());
