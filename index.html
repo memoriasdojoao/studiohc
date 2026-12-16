@@ -603,7 +603,7 @@
     width: max-content;
     align-items: center;
     gap: 8px;
-    margin: 0 auto 36px;
+    margin: 26px auto;
     padding: 8px 18px;
     border-radius: 30px;
     background: var(--accent-light);
@@ -663,6 +663,13 @@
   .noivas-slot small { font-size: 0.78rem; }
 
   .noivas-cta { text-align: center; margin-top: 34px; }
+
+  .noivas-cta .btn-wa {
+    width: 100%;
+    max-width: 420px;
+    padding: 16px 32px;
+    font-size: 1.05rem;
+  }
 
   /* ========== PLANOS ========== */
   .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px; margin-top: 40px; align-items: stretch; }
@@ -1906,15 +1913,26 @@
 
   function valorNumerico(preco) {
     const s = String(preco || '').trim();
-    if (!s || s.includes('/')) return null;
-    const m = s.match(/(\d+(?:[.,]\d+)?)/);
-    return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : null;
+    if (!s || /consultar|avalia/i.test(s)) return null;
+    const m = s.match(/\d+(?:[.,]\d+)?/);
+    return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null;
   }
 
+  // Soma os itens do pacote. Só fica sem total se nenhum item tiver preço.
+  // "exato" é falso quando algum item é "a partir de", "60/70" ou está sem preço.
   function totalPacote(itens) {
-    const valores = itens.map(i => valorNumerico(i.preco));
-    if (!valores.length || valores.some(v => v === null)) return null;
-    return valores.reduce((a, b) => a + b, 0);
+    let soma = 0;
+    let tem = false;
+    let exato = true;
+    itens.forEach(i => {
+      const v = valorNumerico(i.preco);
+      const s = String(i.preco || '');
+      if (v === null) { exato = false; return; }
+      soma += v;
+      tem = true;
+      if (/a partir|\/|aproximad/i.test(s)) exato = false;
+    });
+    return tem ? { valor: soma, exato } : null;
   }
 
   function pacoteCard(p) {
@@ -1923,7 +1941,7 @@
     return '<div class="package-card">' +
       '<div class="package-head">' +
         '<h4>' + esc(p.nome) + '</h4>' +
-        (total ? '<span class="package-total">Total ' + esc(formatMoney(total)) + '</span>' : '') +
+        (total ? '<span class="package-total">' + (total.exato ? 'Total ' : 'a partir de ') + esc(formatMoney(total.valor)) + '</span>' : '') +
       '</div>' +
       '<ul class="package-items">' +
         p.itens.map(i =>
