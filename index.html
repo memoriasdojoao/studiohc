@@ -756,6 +756,8 @@
 
   .medico-foto-area { flex-shrink: 0; }
 
+  .medico-info { flex: 1; min-width: 0; }
+
   .medico-foto, .medico-foto-vazia {
     width: 150px;
     height: 150px;
@@ -2676,7 +2678,9 @@
       // duas metades iguais: a animação vai de 0 a -50% sem emenda
       for (let r = 0; r < blocos * 2; r++) html += membros.map(cardEquipe).join('');
       trilho.innerHTML = html;
-      trilho.style.animationDuration = Math.max(18, Math.round((blocos * unidade) / 55)) + 's';
+      // px por segundo: no PC um pouco mais rápido, no celular mantém o ritmo suave
+      const velocidade = window.innerWidth <= 768 ? 55 : 70;
+      trilho.style.animationDuration = Math.max(18, Math.round((blocos * unidade) / velocidade)) + 's';
     });
   }
 
