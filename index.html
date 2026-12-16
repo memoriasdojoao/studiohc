@@ -1820,15 +1820,24 @@
   function setupImageFallback() {
     document.addEventListener('error', (e) => {
       const img = e.target;
-      if (img && img.tagName === 'IMG' && !img.dataset.fallback) {
-        img.dataset.fallback = '1';
-        if (img.id === 'headerLogo') {
-          const texto = document.createElement('span');
-          texto.className = 'logo-text';
-          texto.innerHTML = 'Studio <span>HC</span>';
-          img.replaceWith(texto);
+      if (!img || img.tagName !== 'IMG') return;
+
+      // Logo: tenta também a raiz do repositório antes de virar texto
+      if (img.id === 'headerLogo') {
+        if (!img.dataset.altTentado) {
+          img.dataset.altTentado = '1';
+          img.src = 'logo-studio-hc.png';
           return;
         }
+        const texto = document.createElement('span');
+        texto.className = 'logo-text';
+        texto.innerHTML = 'Studio <span>HC</span>';
+        img.replaceWith(texto);
+        return;
+      }
+
+      if (!img.dataset.fallback) {
+        img.dataset.fallback = '1';
         img.src = IMG_PLACEHOLDER;
       }
     }, true);

@@ -301,6 +301,11 @@
   (async function init() {
     const logo = document.getElementById('logoImg');
     if (logo) logo.addEventListener('error', () => {
+      if (!logo.dataset.altTentado) {
+        logo.dataset.altTentado = '1';
+        logo.src = 'logo-studio-hc.png';
+        return;
+      }
       const span = document.createElement('span');
       span.className = 'logo-text';
       span.innerHTML = 'Studio <span>HC</span>';
