@@ -19,6 +19,9 @@ Atualizou a planilha? Todos veem a mudança ao recarregar o site. Sem programar.
 | `imagens/` | Fotos usadas no site |
 | `.github/workflows/pages.yml` | Publica o site no GitHub Pages a cada envio |
 | `.nojekyll` | Faz o GitHub Pages servir os arquivos sem processar |
+| `service-worker.js` | Guarda uma cópia do site e busca atualização a cada abertura |
+| `manifest.webmanifest` + `pwa.js` | Permitem instalar o site na tela de início do celular |
+| `icon-192.png` / `icon-512.png` | Ícones do app instalado |
 | Logos (`*.png` / `*.JPG`) | Identidade visual do Studio HC |
 
 ---
@@ -188,7 +191,18 @@ atualizando o conteúdo.
 
 ---
 
-## 7. Regenerar a planilha (opcional, para quem mexe no código)
+## 7. Instalar no celular (tela de início)
+
+O site já tem service worker + manifest, então funciona como aplicativo:
+
+- **iPhone**: abra no Safari > Compartilhar > **Adicionar à Tela de Início**
+- **Android**: abra no Chrome > menu ⋮ > **Adicionar à tela inicial** / **Instalar app**
+
+Ao abrir pelo atalho, o site **sempre busca a versão mais recente** na internet
+e, se estiver sem conexão, abre com a última cópia salva.
+Detalhe: o service worker só funciona com o site publicado em https (GitHub Pages já é).
+
+## 8. Regenerar a planilha (opcional, para quem mexe no código)
 
 Editou os dados em `planilha/gerar_planilha.py`?
 
