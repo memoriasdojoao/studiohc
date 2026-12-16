@@ -96,7 +96,7 @@
 
   .btn-primary {
     background: linear-gradient(135deg, #cda446, var(--primary));
-    color: var(--dark);
+    color: var(--white);
     box-shadow: 0 8px 24px rgba(184, 145, 47, 0.35);
   }
 
@@ -179,7 +179,7 @@
 
   .btn-nav {
     background: var(--primary);
-    color: var(--dark) !important;
+    color: var(--white) !important;
     padding: 10px 24px !important;
     border-radius: 50px !important;
     font-size: 0.9rem !important;
@@ -1026,7 +1026,7 @@
   /* ========== FOOTER ========== */
   footer { background: #171214; color: var(--white); padding: 80px 0 30px; }
 
-  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 40px; margin-bottom: 50px; }
 
   .footer-brand .logo-text { color: var(--white); margin-bottom: 15px; display: inline-block; }
   .footer-brand p { color: #a89ea2; font-size: 0.93rem; line-height: 1.7; max-width: 280px; }
@@ -1189,7 +1189,7 @@
 <header id="header">
   <div class="nav-container">
     <a href="#inicio" class="logo" aria-label="Studio HC - início">
-      <img src="Logo png.png" alt="Studio HC" id="headerLogo">
+      <img src="logo-studio-hc.png" alt="Studio HC" id="headerLogo">
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Menu principal">
@@ -1372,11 +1372,6 @@
         <h4>Contato</h4>
         <ul id="footerContact"></ul>
       </div>
-
-      <div class="footer-widget">
-        <h4>Funcionamento</h4>
-        <ul id="footerHours"></ul>
-      </div>
     </div>
 
     <div class="footer-bottom">
@@ -1539,6 +1534,13 @@
       const img = e.target;
       if (img && img.tagName === 'IMG' && !img.dataset.fallback) {
         img.dataset.fallback = '1';
+        if (img.id === 'headerLogo') {
+          const texto = document.createElement('span');
+          texto.className = 'logo-text';
+          texto.innerHTML = 'Studio <span>HC</span>';
+          img.replaceWith(texto);
+          return;
+        }
         img.src = IMG_PLACEHOLDER;
       }
     }, true);
@@ -1686,8 +1688,7 @@
 
     $('#heroStats').innerHTML = [
       ['<strong>' + DATA.servicos.length + '+</strong><span>procedimentos</span>'],
-      ['<strong>' + DATA.categorias.filter(c => DATA.servicos.some(s => s.categoria === c.nome)).length + '</strong><span>áreas de beleza</span>'],
-      ['<strong>9h–19h</strong><span>atendimento</span>']
+      ['<strong>' + DATA.categorias.filter(c => DATA.servicos.some(s => s.categoria === c.nome)).length + '</strong><span>áreas de beleza</span>']
     ].map(([html]) => '<div class="hero-stat">' + html + '</div>').join('');
 
     // Contato
@@ -1726,10 +1727,9 @@
     ).join('');
     $('#socialLinks').hidden = !redes.length;
 
-    $('#bookingNote').textContent = cfg.aviso_agendamento || 'Escolha o serviço, data e horário. Ao confirmar, abriremos o WhatsApp para finalizar sua reserva.';
+    $('#bookingNote').textContent = cfg.aviso_agendamento || 'Fale com a gente pelo WhatsApp para agendar seu horário, tirar dúvidas ou escolher o melhor procedimento.';
 
     $('#bookingInfo').innerHTML = [
-      ['fa-clock', 'Funcionamento', cfg.horario_semana],
       ['fa-phone', 'Telefone', cfg.telefone],
       ['fa-location-dot', 'Endereço', cfg.endereco]
     ].filter(([,, v]) => v).map(([icon, label, value]) =>
@@ -1737,9 +1737,6 @@
     ).join('');
 
     $('#footerBrandText').textContent = cfg.rodape_texto || '';
-    $('#footerHours').innerHTML = [
-      cfg.horario_semana, cfg.horario_sabado, cfg.horario_domingo
-    ].filter(Boolean).map(h => '<li><i class="fa-regular fa-clock"></i>' + esc(h) + '</li>').join('');
 
     $('#footerYear').textContent = new Date().getFullYear();
 
