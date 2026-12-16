@@ -597,6 +597,73 @@
   .gallery-item:hover .gallery-overlay, .gallery-item:focus-visible .gallery-overlay { opacity: 1; }
   .gallery-item:hover img { transform: scale(1.08); }
 
+  /* ========== DIA DE NOIVAS ========== */
+  .noivas-preco {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 36px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .noivas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .noivas-item {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: var(--light-gray);
+  }
+
+  .noivas-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+  .noivas-item:hover img { transform: scale(1.06); }
+
+  .noivas-legenda {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 16px 14px 12px;
+    background: linear-gradient(transparent, rgba(27, 22, 19, 0.78));
+    color: var(--white);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .noivas-slot {
+    aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    border: 2px dashed var(--border);
+    background: linear-gradient(160deg, #faf6ec, #fdf3ec);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    text-align: center;
+    color: var(--gray);
+  }
+
+  .noivas-slot i { font-size: 1.8rem; color: var(--primary); }
+  .noivas-slot strong { color: var(--dark); font-size: 0.95rem; }
+  .noivas-slot small { font-size: 0.78rem; }
+
+  .noivas-cta { text-align: center; margin-top: 34px; }
+
   /* ========== PLANOS ========== */
   .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 30px; margin-top: 40px; align-items: stretch; }
 
@@ -1234,7 +1301,7 @@
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
       <a href="#galeria">Galeria</a>
-      <a href="#planos">Planos</a>
+      <a href="#noivas">Noivas</a>
       <a href="#equipe">Equipe</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#contato">Contato</a>
@@ -1320,12 +1387,20 @@
   </div>
 </section>
 
-<!-- ==================== PLANOS ==================== -->
-<section class="section" id="planos" hidden>
+<!-- ==================== DIA DE NOIVAS ==================== -->
+<section class="section" id="noivas">
   <div class="container">
-    <h2 class="section-title reveal">Planos &amp; Assinaturas</h2>
-    <p class="section-subtitle reveal">Escolha o pacote que mais combina com você.</p>
-    <div class="pricing-grid" id="plansGrid"></div>
+    <h2 class="section-title reveal">Dia de Noivas</h2>
+    <p class="section-subtitle reveal" id="noivasTexto"></p>
+    <p class="noivas-preco reveal"><i class="fa-solid fa-tag"></i> Valores <strong id="noivasPreco">a consultar</strong></p>
+
+    <div class="noivas-grid" id="noivasGrid"></div>
+
+    <div class="noivas-cta reveal">
+      <a class="btn btn-wa" id="noivasWhats" href="#" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> Consultar disponibilidade
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1400,7 +1475,7 @@
         <h4>Rápido</h4>
         <ul>
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#planos">Planos</a></li>
+          <li><a href="#noivas">Dia de Noivas</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#agendamento">Agendamento</a></li>
         </ul>
@@ -1462,8 +1537,8 @@
   //  CONFIGURAÇÃO E ESTADO
   // ============================================================
   const SITE = window.SITE_CONFIG || {};
-  const DEFAULTS = window.DADOS_PADRAO || { config: {}, categorias: [], servicos: [], planos: [], equipe: [], depoimentos: [], galeria: [] };
-  const TABS = SITE.TABS || { config: 'config', categorias: 'categorias', servicos: 'servicos', planos: 'planos', equipe: 'equipe', depoimentos: 'depoimentos', galeria: 'galeria' };
+  const DEFAULTS = window.DADOS_PADRAO || { config: {}, categorias: [], servicos: [], noivas: [], pacotes: [], equipe: [], depoimentos: [], galeria: [] };
+  const TABS = SITE.TABS || { config: 'config', categorias: 'categorias', servicos: 'servicos', noivas: 'noivas', pacotes: 'pacotes', equipe: 'equipe', depoimentos: 'depoimentos', galeria: 'galeria' };
   const CACHE_KEY = 'studiohc_planilha_cache_v2';
 
   // Coluna que cada aba precisa ter para ser aceita.
@@ -1472,7 +1547,7 @@
     config: 'chave',
     categorias: 'nome',
     servicos: 'servico',
-    planos: 'nome',
+    noivas: 'imagem',
     pacotes: 'pacote',
     equipe: 'nome',
     depoimentos: 'texto',
@@ -1608,7 +1683,7 @@
       config: clone(DEFAULTS.config || {}),
       categorias: clone(DEFAULTS.categorias || []),
       servicos: clone(DEFAULTS.servicos || []),
-      planos: clone(DEFAULTS.planos || []),
+      noivas: clone(DEFAULTS.noivas || []),
       pacotes: clone(DEFAULTS.pacotes || []),
       equipe: clone(DEFAULTS.equipe || []),
       depoimentos: clone(DEFAULTS.depoimentos || []),
@@ -1685,22 +1760,18 @@
     });
     categorias.sort((a, b) => a.ordem - b.ordem);
 
-    const planos = (r.planos || []).map(p => ({
-      nome: String(p.nome || '').trim(),
-      preco: String(p.preco || '').trim(),
-      periodo: String(p.periodo || '').trim(),
-      descricao: String(p.descricao || '').trim(),
-      itens: String(p.itens || '').split(';').map(i => i.trim()).filter(Boolean),
-      destaque: isSim(p.destaque),
-      ativo: p.ativo === undefined || p.ativo === '' ? true : isSim(p.ativo)
-    })).filter(p => p.nome && p.ativo);
-
     const pacotes = (r.pacotes || []).map(p => ({
       pacote: String(p.pacote || '').trim(),
       item: String(p.item || '').trim(),
       preco: String(p.preco || '').trim(),
       descricao: String(p.descricao || '').trim()
     })).filter(p => p.pacote && p.item);
+
+    const noivas = (r.noivas || []).map((g, i) => ({
+      imagem: String(g.imagem || '').trim(),
+      legenda: String(g.legenda || '').trim(),
+      ordem: parseInt(g.ordem, 10) || i + 1
+    })).filter(g => g.imagem).sort((a, b) => a.ordem - b.ordem);
 
     const equipe = (r.equipe || []).map(m => ({
       nome: String(m.nome || '').trim(),
@@ -1725,7 +1796,7 @@
       ativo: g.ativo === undefined || g.ativo === '' ? true : isSim(g.ativo)
     })).filter(g => g.imagem && g.ativo).sort((a, b) => a.ordem - b.ordem);
 
-    return { config: cfg, categorias, servicos, planos, pacotes, equipe, depoimentos, galeria };
+    return { config: cfg, categorias, servicos, noivas, pacotes, equipe, depoimentos, galeria };
   }
 
   // ============================================================
@@ -1970,21 +2041,30 @@
     updateToggleAllLabel();
   }
 
-  function renderPlans() {
-    const section = $('#planos');
-    if (!DATA.planos.length) { section.hidden = true; return; }
-    section.hidden = false;
+  function renderNoivas() {
+    const cfg = DATA.config;
+    $('#noivasTexto').textContent = cfg.noivas_texto || 'Cuidado completo para o grande dia: cabelo, maquiagem, unhas e produção pensadas para você brilhar.';
+    $('#noivasPreco').textContent = cfg.noivas_preco || 'a consultar';
 
-    $('#plansGrid').innerHTML = DATA.planos.map((p, i) =>
-      '<div class="pricing-card' + (p.destaque ? ' featured' : '') + ' reveal' + (i === 1 ? ' delay-1' : i === 2 ? ' delay-2' : '') + '">' +
-        (p.destaque ? '<div class="pricing-badge">Mais Popular</div>' : '') +
-        '<h3>' + esc(p.nome) + '</h3>' +
-        '<div class="price">' + esc(formatMoney(p.preco)) + (p.periodo ? '<span>' + esc(p.periodo) + '</span>' : '') + '</div>' +
-        (p.descricao ? '<p>' + esc(p.descricao) + '</p>' : '') +
-        '<ul class="pricing-features">' + p.itens.map(it => '<li><i class="fa-solid fa-check"></i> ' + esc(it) + '</li>').join('') + '</ul>' +
-        '<a href="#agendamento" class="btn ' + (p.destaque ? 'btn-primary' : 'btn-outline') + '">Escolher Plano</a>' +
-      '</div>'
-    ).join('');
+    const link = waLink('Olá! Vim pelo site do ' + (cfg.marca || 'Studio HC') + ' e gostaria de saber mais sobre o Dia de Noivas. 💍');
+    const btn = $('#noivasWhats');
+    if (link) { btn.href = link; btn.hidden = false; } else { btn.hidden = true; }
+
+    const MINIMO = 3;
+    const total = Math.max(DATA.noivas.length, MINIMO);
+    let html = '';
+    for (let i = 0; i < total; i++) {
+      const item = DATA.noivas[i];
+      if (item) {
+        html += '<button class="noivas-item reveal" data-noiva="' + i + '" aria-label="Ampliar foto: ' + esc(item.legenda || 'Dia de Noivas') + '">' +
+          '<img src="' + esc(item.imagem) + '" alt="' + esc(item.legenda || 'Dia de Noivas') + '" loading="lazy">' +
+          (item.legenda ? '<span class="noivas-legenda">' + esc(item.legenda) + '</span>' : '') +
+        '</button>';
+      } else {
+        html += '<div class="noivas-slot"><i class="fa-regular fa-image"></i><strong>Espaço para foto</strong><small>aba noivas da planilha</small></div>';
+      }
+    }
+    $('#noivasGrid').innerHTML = html;
     observeReveals();
   }
 
@@ -2056,7 +2136,7 @@
   }
 
   function syncNavVisibility() {
-    [['planos', '#planos'], ['galeria', '#galeria'], ['equipe', '#equipe'], ['depoimentos', '#depoimentos']].forEach(([id, href]) => {
+    [['galeria', '#galeria'], ['equipe', '#equipe'], ['depoimentos', '#depoimentos']].forEach(([id, href]) => {
       const sec = document.getElementById(id);
       const link = document.querySelector('.nav-links a[href="' + href + '"]');
       if (link && sec) link.hidden = sec.hidden;
@@ -2071,7 +2151,7 @@
 
     applyConfig();
     renderMenu();
-    renderPlans();
+    renderNoivas();
     renderTeam();
     renderTestimonials();
     renderGallery();
@@ -2115,18 +2195,21 @@
     document.body.style.overflow = '';
   }
 
+  let lightboxList = [];
+
   function showLightbox(i) {
-    const total = DATA.galeria.length;
+    const total = lightboxList.length;
     if (!total) return;
     lightboxIndex = ((i % total) + total) % total;
-    const g = DATA.galeria[lightboxIndex];
+    const g = lightboxList[lightboxIndex];
     const big = g.imagem.replace(/([?&])w=\d+/, '$1w=1400');
     $('#lightboxImg').src = big;
     $('#lightboxImg').alt = g.legenda || 'Trabalho do Studio HC';
     $('#lbCaption').textContent = g.legenda || '';
   }
 
-  function openLightbox(i) {
+  function openLightbox(i, lista) {
+    lightboxList = lista && lista.length ? lista : DATA.galeria;
     showLightbox(i);
     $('#lightboxModal').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -2208,6 +2291,12 @@
     $('#galleryGrid').addEventListener('click', (e) => {
       const item = e.target.closest('[data-gallery]');
       if (item) openLightbox(parseInt(item.dataset.gallery, 10));
+    });
+
+    // Fotos do Dia de Noivas
+    $('#noivasGrid').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-noiva]');
+      if (item) openLightbox(parseInt(item.dataset.noiva, 10), DATA.noivas);
     });
 
     $('#lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex - 1); });

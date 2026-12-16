@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
     config: "config",
     categorias: "categorias",
     servicos: "servicos",
-    planos: "planos",
+    noivas: "noivas",
     pacotes: "pacotes",
     equipe: "equipe",
     depoimentos: "depoimentos",

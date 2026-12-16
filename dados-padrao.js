@@ -22,7 +22,9 @@ window.DADOS_PADRAO = {
     "aviso_agendamento": "Fale com a gente pelo WhatsApp para agendar seu horário, tirar dúvidas ou escolher o melhor procedimento.",
     "fundadora_nome": "Helena Cristina",
     "fundadora_foto": "imagens/helena.jpg",
-    "fundadora_historia": "Helena Cristina é a fundadora e dona do Studio HC, salão de beleza e estética em Rio Negro - PR. Foi ela quem imaginou esse espaço, pensado para cuidar da beleza e da autoestima de cada cliente que chega."
+    "fundadora_historia": "Helena Cristina é a fundadora e dona do Studio HC, salão de beleza e estética em Rio Negro - PR. Foi ela quem imaginou esse espaço, pensado para cuidar da beleza e da autoestima de cada cliente que chega.",
+    "noivas_texto": "Cuidado completo para o grande dia: cabelo, maquiagem, unhas e produção pensadas para você brilhar.",
+    "noivas_preco": "a consultar"
   },
   "categorias": [
     {
@@ -869,35 +871,7 @@ window.DADOS_PADRAO = {
       "ativo": "SIM"
     }
   ],
-  "planos": [
-    {
-      "nome": "Básico",
-      "preco": "120",
-      "periodo": "/mês",
-      "descricao": "Ideal para cuidados mensais essenciais.",
-      "itens": "1 corte de cabelo;1 manicure;1 sobrancelha;Desconto 10% em serviços",
-      "destaque": "NAO",
-      "ativo": "SIM"
-    },
-    {
-      "nome": "Premium",
-      "preco": "280",
-      "periodo": "/mês",
-      "descricao": "Beleza completa com prioridade de agendamento.",
-      "itens": "2 cortes de cabelo;2 manicure/pedicure;1 hidratação capilar;Agendamento prioritário;Desconto 20% em serviços",
-      "destaque": "SIM",
-      "ativo": "SIM"
-    },
-    {
-      "nome": "VIP",
-      "preco": "450",
-      "periodo": "/mês",
-      "descricao": "Experiência exclusiva com todos os serviços inclusos.",
-      "itens": "Corte e escova ilimitados;Unhas ilimitadas;1 maquiagem mensal;1 estética facial;Desconto 30% em serviços",
-      "destaque": "NAO",
-      "ativo": "SIM"
-    }
-  ],
+  "noivas": [],
   "pacotes": [
     {
       "pacote": "Combo Noiva",

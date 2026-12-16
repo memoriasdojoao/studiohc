@@ -53,7 +53,7 @@ A planilha já está preenchida. Se um dia precisar recriar as abas:
 
 1. Baixe/abra `planilha/StudioHC-Cardapio.xlsx`.
 2. No Google Sheets: **Arquivo > Importar > Enviar** esse arquivo.
-3. Em "Importar dados", escolha **Substituir planilha** (isso cria as abas `config`, `categorias`, `servicos`, `planos`, `pacotes`, `equipe`, `depoimentos`, `galeria`).
+3. Em "Importar dados", escolha **Substituir planilha** (isso cria as abas `config`, `categorias`, `servicos`, `noivas`, `pacotes`, `equipe`, `depoimentos`, `galeria`).
 4. Pronto: o site passa a ler tudo de lá.
 
 > Se a planilha no Google já existir e você não quiser substituir tudo, adicione só o que falta:
@@ -83,7 +83,7 @@ Não renomeie as abas nem os cabeçalhos. Regras rápidas:
 
 - `SIM` / `NAO` nas colunas de destaque e ativo.
 - `ativo = NAO` esconde o item do site.
-- Aba `planos` > coluna `itens`: separe cada item com **ponto e vírgula** (`;`).
+- `destaque` e `ativo` aceitam `SIM` / `NAO`.
 - Preço: pode escrever `R$ 120`, `a partir de R$ 180`, `R$ 60/70` ou `Consultar`.
 - Foto: use `imagens/arquivo.jpg` (foto local) ou o link completo de uma imagem na internet.
   Se uma imagem falhar, o site mostra um cartão dourado "imagem em breve" - nunca o ícone quebrado.
@@ -95,7 +95,7 @@ Não renomeie as abas nem os cabeçalhos. Regras rápidas:
 | `config` | Nome, título da capa, telefone, WhatsApp, endereço, horários, Instagram, textos |
 | `categorias` | Grupos do cardápio (ordem, nome e ícone) |
 | `servicos` | Cardápio completo: categoria, serviço, preço, descrição, destaque, ativo |
-| `planos` | Planos/assinaturas exibidos na seção Planos |
+| `noivas` | Fotos da seção Dia de Noivas (`imagem`, `legenda`, `ordem`). Sem fotos, o site mostra os espaços reservados |
 | `pacotes` | Combos/destaques: repita o nome do pacote em várias linhas, uma por item, cada item com seu preço |
 | `equipe` | Profissionais (nome, função, bio, foto, Instagram) |
 | `depoimentos` | Avaliações exibidas no carrossel |
@@ -126,8 +126,8 @@ O número usado vem da coluna `whatsapp` da aba `config`.
 
 Ainda são **exemplos** (revise na planilha antes de publicar):
 
-- `planos` (Básico/Premium/VIP)
 - `pacotes` (Combo Noiva / Dia de Beleza - ajuste nomes, itens e preços)
+- `noivas` (as fotos entram em `imagens/` e são listadas nessa aba)
 - `equipe` (nomes, bios e fotos ilustrativas)
 - `galeria` e foto da capa (fotos de banco de imagens em `imagens/`)
 - `email` (vazio - preencha se tiver)
