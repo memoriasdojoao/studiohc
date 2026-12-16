@@ -725,24 +725,25 @@
   .medico-card {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 26px;
     max-width: 720px;
     margin: 40px auto 32px;
-    padding: 22px;
+    padding: 26px;
     border-radius: 20px;
-    background:
-      radial-gradient(120% 100% at 90% 0%, rgba(184, 145, 47, 0.35), transparent 55%),
-      var(--dark);
-    color: var(--white);
+    background: linear-gradient(135deg, #fffdf8, var(--primary-light));
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(184, 145, 47, 0.12);
+    color: var(--dark);
   }
 
   .medico-foto-area { flex-shrink: 0; }
 
   .medico-foto, .medico-foto-vazia {
-    width: 96px;
-    height: 96px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
-    border: 3px solid var(--primary);
+    border: 4px solid var(--white);
+    box-shadow: 0 10px 26px rgba(184, 145, 47, 0.25);
   }
 
   .medico-foto { object-fit: cover; }
@@ -750,20 +751,20 @@
   .medico-foto-vazia {
     display: grid;
     place-items: center;
-    background: rgba(255,255,255,0.06);
+    background: var(--white);
     color: var(--primary);
-    font-size: 1.8rem;
+    font-size: 3rem;
   }
 
-  .medico-info h3 { font-size: 1.35rem; margin-bottom: 4px; }
+  .medico-info h3 { font-size: 1.6rem; margin-bottom: 6px; }
 
   .medico-crm {
     display: inline-block;
-    background: rgba(184, 145, 47, 0.22);
-    color: #e8c56a;
-    padding: 3px 12px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 4px 14px;
     border-radius: 20px;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.03em;
   }
@@ -1598,7 +1599,8 @@
     .menu-group-icon { width: 36px; height: 36px; border-radius: 10px; }
     .menu-item { font-size: 0.92rem; padding: 12px 10px; }
     .package-head h4 { font-size: 1.3rem; }
-    .medico-card { flex-direction: column; text-align: center; padding: 26px 18px; }
+    .medico-card { flex-direction: column; text-align: center; padding: 26px 18px; gap: 18px; }
+    .medico-foto, .medico-foto-vazia { width: 124px; height: 124px; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .noivas-grid { gap: 12px; }
     .contact-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
