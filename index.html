@@ -2,9 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Studio HC | Salão de Beleza &amp; Bem-Estar</title>
 <meta name="description" content="Studio HC - cabelo, unhas, cílios, maquiagem, estética e depilação. Confira o cardápio completo e agende seu horário.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -33,7 +38,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
   body {
     font-family: 'Inter', sans-serif;
@@ -41,6 +46,9 @@
     color: var(--dark);
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
@@ -118,7 +126,12 @@
 
   .btn-wa:hover { background: #1ebe57; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.45); }
 
-  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
   .reveal.active { opacity: 1; transform: translateY(0); }
   .delay-1 { transition-delay: 0.12s; }
   .delay-2 { transition-delay: 0.24s; }
@@ -392,8 +405,7 @@
     align-items: center;
     gap: 14px;
     flex-wrap: wrap;
-    max-width: 900px;
-    margin: 0 auto 26px;
+    margin: 0 0 26px;
   }
 
   .menu-count { color: var(--gray); font-size: 0.85rem; }
@@ -1231,6 +1243,63 @@
     to { transform: translateY(0); opacity: 1; }
   }
 
+  /* ========== POLIMENTO: ANIMAÇÕES & DETALHES ========== */
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 1001;
+    pointer-events: none;
+    transition: width 0.1s linear;
+  }
+
+  /* Sublinhado dos títulos cresce ao aparecer */
+  .section-title::after {
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+  .section-title.active::after { transform: scaleX(1); }
+
+  /* Entrada da capa em cascata */
+  .hero-content > * { opacity: 0; animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .hero-kicker { animation-delay: 0.1s; }
+  .hero-content h1 { animation-delay: 0.22s; }
+  .hero-content > p { animation-delay: 0.34s; }
+  .hero-buttons { animation-delay: 0.46s; }
+  .hero-stats { animation-delay: 0.58s; }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Brilho passando nos botões */
+  .btn-primary, .btn-wa, .btn-nav { position: relative; overflow: hidden; }
+  .btn-primary::before, .btn-wa::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+  .btn-primary:hover::before, .btn-wa:hover::before { left: 150%; }
+
+  @media (hover: hover) {
+    .package-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .package-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(184, 145, 47, 0.14); }
+    .gallery-item:hover, .noivas-item:hover { box-shadow: 0 14px 34px rgba(35, 27, 14, 0.16); }
+  }
+
   /* ========== RESPONSIVO ========== */
   @media (max-width: 992px) {
     .nav-links {
@@ -1246,6 +1315,9 @@
       box-shadow: 0 24px 40px rgba(0,0,0,0.12);
       border-bottom: 1px solid var(--border);
       align-items: flex-start;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
     .nav-links.active { display: flex; }
     .mobile-menu { display: block; }
@@ -1262,9 +1334,8 @@
 
   @media (max-width: 768px) {
     .section { padding: 70px 0; }
-    .form-row { grid-template-columns: 1fr; }
     .menu-list { grid-template-columns: 1fr; }
-    .booking-form, .contact-form { padding: 28px 22px; }
+    .booking-form { padding: 28px 22px; }
     .footer-grid { grid-template-columns: 1fr; }
     .footer-bottom { flex-direction: column; text-align: center; }
     .whatsapp-float { bottom: 18px; right: 18px; }
@@ -1275,6 +1346,65 @@
     .hero-float span { font-size: 0.68rem; }
     .hero-float i { width: 34px; height: 34px; font-size: 0.9rem; }
     .modal-content { padding: 30px 22px; }
+    .chips {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      width: 100%;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex-shrink: 0; }
+    .search-box { max-width: none; }
+    .search-box input { font-size: 16px; }
+    .booking-info { flex-direction: column; gap: 16px; }
+    .testimonial-slide { padding: 24px 8px; }
+    .whatsapp-btn { width: 54px; height: 54px; font-size: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 56px 0; }
+    .hero { padding: 120px 0 64px; }
+    .hero-grid { gap: 52px; }
+    .hero-media { max-width: 330px; }
+    .hero-float-1 { top: 0; right: -4px; }
+    .hero-float-2 { bottom: 0; left: -4px; }
+    .hero-buttons { flex-direction: column; }
+    .hero-buttons .btn { width: 100%; }
+    .hero-stat strong { font-size: 1.6rem; }
+    .menu-toolbar { margin-top: 28px; }
+    .menu-group { padding: 4px 16px 14px; border-radius: 14px; }
+    .menu-group-title { font-size: 1.15rem; }
+    .menu-group-icon { width: 36px; height: 36px; border-radius: 10px; }
+    .menu-item { font-size: 0.92rem; padding: 12px 10px; }
+    .package-head h4 { font-size: 1.3rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .noivas-grid { gap: 12px; }
+    .contact-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+    .booking-form { padding: 26px 18px; }
+    .booking-wa-icon { width: 64px; height: 64px; font-size: 1.9rem; }
+    .whatsapp-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .back-to-top { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 42px; height: 42px; }
+    .footer-grid { gap: 30px; }
+
+    /* Modal vira uma folha que sobe do rodapé no celular */
+    .modal { padding: 0; align-items: flex-end; }
+    .modal-content {
+      max-width: 100%;
+      border-radius: 22px 22px 0 0;
+      padding: 30px 20px calc(30px + env(safe-area-inset-bottom));
+      max-height: 88vh;
+      animation: sheetUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #lightboxModal { align-items: center; }
+    #lightboxModal .modal-content { border-radius: 0; background: transparent; padding: 0; }
+
+    @keyframes sheetUp {
+      from { transform: translateY(48px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1285,12 +1415,13 @@
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ==================== HEADER ==================== -->
 <header id="header">
   <div class="nav-container">
     <a href="#inicio" class="logo" aria-label="Studio HC - início">
-      <img src="logo-studio-hc.png" alt="Studio HC" id="headerLogo">
+      <img src="imagens/logo-studio-hc.png" alt="Studio HC" id="headerLogo">
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Menu principal">
@@ -1822,6 +1953,7 @@
       ['<strong>100+</strong><span>procedimentos</span>'],
       ['<strong>20+</strong><span>áreas de beleza</span>']
     ].map(([html]) => '<div class="hero-stat">' + html + '</div>').join('');
+    animarStats();
 
     // Contato
     const wa = digitsOnly(cfg.whatsapp);
@@ -2207,6 +2339,32 @@
   // ============================================================
 
   let revealObserver = null;
+  let statsAnimados = false;
+
+  // Contagem animada dos números da capa (100+, 20+)
+  function animarStats() {
+    if (statsAnimados) return;
+    statsAnimados = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll('.hero-stat strong').forEach(el => {
+      const m = el.textContent.match(/^(\d+)(.*)$/);
+      if (!m) return;
+      const alvo = parseInt(m[1], 10);
+      const sufixo = m[2];
+      const inicio = performance.now();
+      const duracao = 1100;
+
+      function passo(agora) {
+        const p = Math.min((agora - inicio) / duracao, 1);
+        const suave = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(alvo * suave) + sufixo;
+        if (p < 1) requestAnimationFrame(passo);
+        else el.textContent = alvo + sufixo;
+      }
+      requestAnimationFrame(passo);
+    });
+  }
 
   function observeReveals() {
     if (!revealObserver) {
@@ -2220,27 +2378,42 @@
   function setupNav() {
     const header = $('#header');
     const btnTop = $('#backToTop');
+    const progresso = $('#scrollProgress');
 
     window.addEventListener('scroll', () => {
       header.classList.toggle('scrolled', window.scrollY > 40);
       btnTop.classList.toggle('show', window.scrollY > 300);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progresso) progresso.style.width = (max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0) + '%';
     }, { passive: true });
 
     btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     const mobile = $('#mobileMenu');
     const links = $('#navLinks');
+
+    function fecharMenu() {
+      links.classList.remove('active');
+      mobile.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      mobile.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
     mobile.addEventListener('click', () => {
       const open = links.classList.toggle('active');
       mobile.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
       mobile.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
     });
 
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      links.classList.remove('active');
-      mobile.innerHTML = '<i class="fa-solid fa-bars"></i>';
-      mobile.setAttribute('aria-expanded', 'false');
-    }));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
+
+    // Fecha o menu ao tocar fora dele
+    document.addEventListener('click', (e) => {
+      if (!links.classList.contains('active')) return;
+      if (links.contains(e.target) || mobile.contains(e.target)) return;
+      fecharMenu();
+    });
   }
 
   function setupEvents() {
