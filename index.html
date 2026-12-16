@@ -12,6 +12,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.imgur.com">
+<link rel="dns-prefetch" href="https://i.imgur.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -786,8 +788,21 @@
 
   .team-member:hover { box-shadow: var(--shadow); }
 
-  .team-photo { position: relative; height: clamp(150px, 20vw, 220px); overflow: hidden; background: var(--primary-light); }
-  .team-photo img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+  .team-photo {
+    position: relative;
+    height: clamp(150px, 20vw, 220px);
+    overflow: hidden;
+    background: linear-gradient(100deg, #f7efda 30%, #fdf9ef 50%, #f7efda 70%);
+    background-size: 200% 100%;
+    animation: fotoBrilho 1.4s linear infinite;
+  }
+
+  @keyframes fotoBrilho { to { background-position: -200% 0; } }
+
+  .team-photo:has(img.carregada) { animation: none; }
+
+  .team-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease, transform 0.35s ease; }
+  .team-photo img.carregada { opacity: 1; }
   .team-photo .initials {
     width: 100%; height: 100%;
     display: grid; place-items: center;
@@ -1834,6 +1849,29 @@
 
   function digitsOnly(v) { return String(v || '').replace(/\D/g, ''); }
 
+  // Imgur serve o original (pesado). O sufixo "l" entrega a versão ~640px, bem menor.
+  function otimizarFoto(url) {
+    const s = String(url || '').trim();
+    const m = s.match(/^(https?:\/\/i\.imgur\.com\/)([A-Za-z0-9]{5,10})\.(jpe?g|png|webp)$/i);
+    return m ? m[1] + m[2] + 'l.' + m[3] : s;
+  }
+
+  function definirImagem(img, url) {
+    const otimizada = otimizarFoto(url);
+    if (otimizada !== url) img.dataset.original = url;
+    else img.removeAttribute('data-original');
+    if (img.getAttribute('src') !== otimizada) img.src = otimizada;
+  }
+
+  function otimizarImagens(raiz) {
+    (raiz || document).querySelectorAll('img').forEach(img => {
+      if (img.dataset.original) return; // já otimizada antes
+      const atual = img.getAttribute('src') || '';
+      if (!atual || atual.startsWith('data:')) return;
+      definirImagem(img, atual);
+    });
+  }
+
   // Monta um link do WhatsApp com mensagem pronta
   function waLink(message) {
     const numero = digitsOnly((DATA && DATA.config ? DATA.config.whatsapp : ''));
@@ -1871,9 +1909,20 @@
       }
 
       if (!img.dataset.fallback) {
+        // Se a versão otimizada falhar, tenta a imagem original antes do espaço reservado
+        if (img.dataset.original && img.src !== img.dataset.original) {
+          img.dataset.fallback = '1';
+          img.src = img.dataset.original;
+          return;
+        }
         img.dataset.fallback = '1';
         img.src = IMG_PLACEHOLDER;
       }
+    }, true);
+
+    document.addEventListener('load', (e) => {
+      const img = e.target;
+      if (img.tagName === 'IMG') img.classList.add('carregada');
     }, true);
   }
 
@@ -2281,7 +2330,7 @@
     const iniciais = m.nome.split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
     return '<div class="team-member">' +
       '<div class="team-photo">' +
-        (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nome) + '" loading="lazy">' : '<div class="initials">' + esc(iniciais) + '</div>') +
+        (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nome) + '" decoding="async">' : '<div class="initials">' + esc(iniciais) + '</div>') +
         (m.instagram ? '<div class="team-social"><a href="' + esc(m.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram de ' + esc(m.nome) + '"><i class="fa-brands fa-instagram"></i></a></div>' : '') +
       '</div>' +
       '<div class="team-info"><h3>' + esc(m.nome) + '</h3><span>' + esc(m.funcao) + '</span>' + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') + '</div>' +
@@ -2415,6 +2464,7 @@
     renderTeam();
     renderTestimonials();
     renderGallery();
+    otimizarImagens();
     syncNavVisibility();
   }
 
@@ -2463,8 +2513,9 @@
     lightboxIndex = ((i % total) + total) % total;
     const g = lightboxList[lightboxIndex];
     const big = g.imagem.replace(/([?&])w=\d+/, '$1w=1400');
-    $('#lightboxImg').src = big;
-    $('#lightboxImg').alt = g.legenda || 'Trabalho do Studio HC';
+    const imgEl = $('#lightboxImg');
+    definirImagem(imgEl, big);
+    imgEl.alt = g.legenda || 'Trabalho do Studio HC';
     $('#lbCaption').textContent = g.legenda || '';
   }
 

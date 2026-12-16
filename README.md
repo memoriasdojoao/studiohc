@@ -87,6 +87,7 @@ Não renomeie as abas nem os cabeçalhos. Regras rápidas:
 - Preço: pode escrever `R$ 120`, `a partir de R$ 180`, `R$ 60/70` ou `Consultar`.
 - Foto: use `imagens/arquivo.jpg` (foto local) ou o link completo de uma imagem na internet.
   Se uma imagem falhar, o site mostra um cartão dourado "imagem em breve" - nunca o ícone quebrado.
+  Fotos do Imgur são carregadas automaticamente na versão otimizada (~640px), bem mais leve.
 
 ### Abas
 
