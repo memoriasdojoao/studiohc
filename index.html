@@ -189,6 +189,12 @@
   .btn-nav:hover { background: #cda446 !important; transform: translateY(-2px); }
   .btn-nav::after { display: none; }
 
+  .nav-links a.nav-destaque { color: var(--accent-dark); font-weight: 700; }
+
+  .nav-links a.nav-destaque i { font-size: 0.72rem; margin-right: 4px; }
+
+  .nav-links a.nav-destaque::after { background: var(--accent-dark); }
+
   .mobile-menu { display: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; background: none; border: none; }
 
   /* ========== HERO ========== */
@@ -1224,12 +1230,12 @@
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+      <a href="helena-cristina.html" class="nav-destaque"><i class="fa-solid fa-heart" aria-hidden="true"></i> Helena Cristina</a>
       <a href="#inicio">Início</a>
       <a href="#servicos">Serviços</a>
       <a href="#galeria">Galeria</a>
       <a href="#planos">Planos</a>
       <a href="#equipe">Equipe</a>
-      <a href="helena-cristina.html">Helena</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#contato">Contato</a>
       <a href="#agendamento" class="btn btn-primary btn-nav">Agendar</a>
@@ -1745,8 +1751,8 @@
     else heroImg.hidden = true;
 
     $('#heroStats').innerHTML = [
-      ['<strong>' + DATA.servicos.length + '+</strong><span>procedimentos</span>'],
-      ['<strong>' + DATA.categorias.filter(c => DATA.servicos.some(s => s.categoria === c.nome)).length + '</strong><span>áreas de beleza</span>']
+      ['<strong>100+</strong><span>procedimentos</span>'],
+      ['<strong>20+</strong><span>áreas de beleza</span>']
     ].map(([html]) => '<div class="hero-stat">' + html + '</div>').join('');
 
     // Contato
