@@ -15,6 +15,26 @@
 <link rel="preconnect" href="https://i.imgur.com">
 <link rel="dns-prefetch" href="https://i.imgur.com">
 <link rel="preload" as="image" href="imagens/logo-studio-hc.png" fetchpriority="high">
+<script>
+  // Socorro imediato do logo: roda no próprio <img>, antes de qualquer script do site
+  function logoFallback(img) {
+    const etapa = img.dataset.etapa || '0';
+    if (etapa === '0') {
+      img.dataset.etapa = '1';
+      img.src = 'imagens/logo-studio-hc.png?t=' + Date.now();
+      return;
+    }
+    if (etapa === '1') {
+      img.dataset.etapa = '2';
+      img.src = 'logo-studio-hc.png';
+      return;
+    }
+    const texto = document.createElement('span');
+    texto.className = 'logo-text';
+    texto.innerHTML = 'Studio <span>HC</span>';
+    img.replaceWith(texto);
+  }
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -700,6 +720,120 @@
   .noivas-slot small { font-size: 0.78rem; }
 
   .noivas-cta { text-align: center; margin-top: 34px; }
+
+  /* ========== CIRURGIA ESTÉTICA ========== */
+  .medico-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 720px;
+    margin: 40px auto 32px;
+    padding: 22px;
+    border-radius: 20px;
+    background:
+      radial-gradient(120% 100% at 90% 0%, rgba(184, 145, 47, 0.35), transparent 55%),
+      var(--dark);
+    color: var(--white);
+  }
+
+  .medico-foto-area { flex-shrink: 0; }
+
+  .medico-foto, .medico-foto-vazia {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+  }
+
+  .medico-foto { object-fit: cover; }
+
+  .medico-foto-vazia {
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.06);
+    color: var(--primary);
+    font-size: 1.8rem;
+  }
+
+  .medico-info h3 { font-size: 1.35rem; margin-bottom: 4px; }
+
+  .medico-crm {
+    display: inline-block;
+    background: rgba(184, 145, 47, 0.22);
+    color: #e8c56a;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .cirurgia-carrossel {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cirurgia-carrossel::-webkit-scrollbar { display: none; }
+
+  .cirurgia-item, .cirurgia-slot {
+    flex: 0 0 calc(50% - 7px);
+    scroll-snap-align: start;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .cirurgia-item { position: relative; border: none; padding: 0; cursor: pointer; background: var(--light-gray); }
+  .cirurgia-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .cirurgia-item:hover img { transform: scale(1.05); }
+
+  .cirurgia-item .cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 18px 12px 10px;
+    background: linear-gradient(transparent, rgba(27, 22, 19, 0.75));
+    color: var(--white);
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  .cirurgia-slot {
+    border: 2px dashed var(--border);
+    background: linear-gradient(160deg, #faf6ec, #fdf3ec);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    color: var(--gray);
+  }
+
+  .cirurgia-slot i { font-size: 1.6rem; color: var(--primary); }
+  .cirurgia-slot strong { color: var(--dark); font-size: 0.9rem; }
+  .cirurgia-slot small { font-size: 0.72rem; }
+
+  .carrossel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+
+  .cdot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.35s;
+  }
+
+  .cdot.active { width: 22px; border-radius: 4px; background: var(--primary); }
 
   .noivas-cta .btn-wa {
     width: 100%;
@@ -1413,6 +1547,8 @@
   }
 
   @media (max-width: 768px) {
+    /* evita falha de pintura do logo em navegadores iOS com desfoque no cabeçalho */
+    header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--white); }
     .section { padding: 70px 0; }
     .menu-list { grid-template-columns: 1fr; }
     .booking-form { padding: 28px 22px; }
@@ -1462,6 +1598,7 @@
     .menu-group-icon { width: 36px; height: 36px; border-radius: 10px; }
     .menu-item { font-size: 0.92rem; padding: 12px 10px; }
     .package-head h4 { font-size: 1.3rem; }
+    .medico-card { flex-direction: column; text-align: center; padding: 26px 18px; }
     .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .noivas-grid { gap: 12px; }
     .contact-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
@@ -1505,7 +1642,7 @@
 <header id="header">
   <div class="nav-container">
     <a href="#inicio" class="logo" aria-label="Studio HC - início">
-      <img src="imagens/logo-studio-hc.png" alt="Studio HC" id="headerLogo" width="378" height="160" fetchpriority="high" decoding="async">
+      <img src="imagens/logo-studio-hc.png" alt="Studio HC" id="headerLogo" width="378" height="160" fetchpriority="high" decoding="async" onerror="logoFallback(this)">
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Menu principal">
@@ -1514,6 +1651,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#galeria">Galeria</a>
       <a href="#noivas">Noivas</a>
+      <a href="#cirurgia">Cirurgia</a>
       <a href="#equipe">Equipe</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#contato">Contato</a>
@@ -1616,6 +1754,25 @@
   </div>
 </section>
 
+<!-- ==================== CIRURGIA ESTÉTICA ==================== -->
+<section class="section" id="cirurgia">
+  <div class="container">
+    <h2 class="section-title reveal">Cirurgia Estética</h2>
+    <p class="section-subtitle reveal" id="cirurgiaTexto"></p>
+
+    <div class="medico-card reveal">
+      <div class="medico-foto-area" id="medicoFotoArea"></div>
+      <div class="medico-info">
+        <h3 id="medicoNome"></h3>
+        <span class="medico-crm" id="medicoCrm"></span>
+      </div>
+    </div>
+
+    <div class="cirurgia-carrossel" id="cirurgiaCarrossel" aria-label="Fotos de cirurgia estética"></div>
+    <div class="carrossel-dots" id="cirurgiaDots"></div>
+  </div>
+</section>
+
 <!-- ==================== EQUIPE ==================== -->
 <section class="section section-alt" id="equipe" hidden>
   <div class="container">
@@ -1688,6 +1845,7 @@
         <ul>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#noivas">Dia de Noivas</a></li>
+          <li><a href="#cirurgia">Cirurgia Estética</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#agendamento">Agendamento</a></li>
         </ul>
@@ -1750,7 +1908,7 @@
   // ============================================================
   const SITE = window.SITE_CONFIG || {};
   const DEFAULTS = window.DADOS_PADRAO || { config: {}, categorias: [], servicos: [], noivas: [], pacotes: [], equipe: [], depoimentos: [], galeria: [] };
-  const TABS = SITE.TABS || { config: 'config', categorias: 'categorias', servicos: 'servicos', noivas: 'noivas', pacotes: 'pacotes', equipe: 'equipe', depoimentos: 'depoimentos', galeria: 'galeria' };
+  const TABS = SITE.TABS || { config: 'config', categorias: 'categorias', servicos: 'servicos', noivas: 'noivas', cirurgias: 'cirurgias', pacotes: 'pacotes', equipe: 'equipe', depoimentos: 'depoimentos', galeria: 'galeria' };
   const CACHE_KEY = 'studiohc_planilha_cache_v2';
 
   // Coluna que cada aba precisa ter para ser aceita.
@@ -1760,6 +1918,7 @@
     categorias: 'nome',
     servicos: 'servico',
     noivas: 'imagem',
+    cirurgias: 'imagem',
     pacotes: 'pacote',
     equipe: 'nome',
     depoimentos: 'texto',
@@ -1895,20 +2054,6 @@
       const img = e.target;
       if (!img || img.tagName !== 'IMG') return;
 
-      // Logo: tenta também a raiz do repositório antes de virar texto
-      if (img.id === 'headerLogo') {
-        if (!img.dataset.altTentado) {
-          img.dataset.altTentado = '1';
-          img.src = 'logo-studio-hc.png';
-          return;
-        }
-        const texto = document.createElement('span');
-        texto.className = 'logo-text';
-        texto.innerHTML = 'Studio <span>HC</span>';
-        img.replaceWith(texto);
-        return;
-      }
-
       if (!img.dataset.fallback) {
         // Se a versão otimizada falhar, tenta a imagem original antes do espaço reservado
         if (img.dataset.original && img.src !== img.dataset.original) {
@@ -1939,6 +2084,7 @@
       categorias: clone(DEFAULTS.categorias || []),
       servicos: clone(DEFAULTS.servicos || []),
       noivas: clone(DEFAULTS.noivas || []),
+      cirurgias: clone(DEFAULTS.cirurgias || []),
       pacotes: clone(DEFAULTS.pacotes || []),
       equipe: clone(DEFAULTS.equipe || []),
       depoimentos: clone(DEFAULTS.depoimentos || []),
@@ -2028,6 +2174,12 @@
       ordem: parseInt(g.ordem, 10) || i + 1
     })).filter(g => g.imagem).sort((a, b) => a.ordem - b.ordem);
 
+    const cirurgias = (r.cirurgias || []).map((g, i) => ({
+      imagem: String(g.imagem || '').trim(),
+      legenda: String(g.legenda || '').trim(),
+      ordem: parseInt(g.ordem, 10) || i + 1
+    })).filter(g => g.imagem).sort((a, b) => a.ordem - b.ordem);
+
     const equipe = (r.equipe || []).map(m => ({
       nome: String(m.nome || '').trim(),
       funcao: String(m.funcao || '').trim(),
@@ -2051,7 +2203,7 @@
       ativo: g.ativo === undefined || g.ativo === '' ? true : isSim(g.ativo)
     })).filter(g => g.imagem && g.ativo).sort((a, b) => a.ordem - b.ordem);
 
-    return { config: cfg, categorias, servicos, noivas, pacotes, equipe, depoimentos, galeria };
+    return { config: cfg, categorias, servicos, noivas, cirurgias, pacotes, equipe, depoimentos, galeria };
   }
 
   // ============================================================
@@ -2315,6 +2467,72 @@
     observeReveals();
   }
 
+  let cirurgiaTimer = null;
+  let cirurgiaPagina = 0;
+  let cirurgiaPausaAte = 0;
+
+  function renderCirurgia() {
+    const cfg = DATA.config;
+    $('#cirurgiaTexto').textContent = cfg.cirurgia_texto || 'Procedimentos estéticos realizados com avaliação médica, técnica e segurança.';
+    $('#medicoNome').textContent = cfg.medico_nome || 'Médico responsável';
+    $('#medicoCrm').textContent = cfg.medico_crm || '';
+
+    const area = $('#medicoFotoArea');
+    const foto = String(cfg.medico_foto || '').trim();
+    area.innerHTML = (foto
+        ? '<img class="medico-foto" src="' + esc(foto) + '" alt="' + esc(cfg.medico_nome || 'Médico responsável') + '" decoding="async">'
+        : '') +
+      '<div class="medico-foto-vazia"' + (foto ? ' hidden' : '') + '><i class="fa-solid fa-user-doctor"></i></div>';
+
+    const img = area.querySelector('img');
+    if (img) img.addEventListener('error', () => {
+      img.remove();
+      area.querySelector('.medico-foto-vazia').hidden = false;
+    }, { once: true });
+
+    const el = $('#cirurgiaCarrossel');
+    const fotos = DATA.cirurgias;
+    el.innerHTML = fotos.length
+      ? fotos.map((g, i) =>
+          '<button class="cirurgia-item tap" data-cirurgia="' + i + '" aria-label="Ampliar foto: ' + esc(g.legenda || 'Cirurgia estética') + '">' +
+            '<img src="' + esc(g.imagem) + '" alt="' + esc(g.legenda || 'Cirurgia estética') + '" loading="lazy" decoding="async">' +
+            (g.legenda ? '<span class="cap">' + esc(g.legenda) + '</span>' : '') +
+          '</button>').join('')
+      : '<div class="cirurgia-slot"><i class="fa-regular fa-image"></i><strong>Espaço para foto</strong><small>aba cirurgias da planilha</small></div>' +
+        '<div class="cirurgia-slot"><i class="fa-regular fa-image"></i><strong>Espaço para foto</strong><small>aba cirurgias da planilha</small></div>';
+
+    const paginas = Math.ceil(fotos.length / 2);
+    $('#cirurgiaDots').innerHTML = paginas > 1
+      ? Array.from({ length: paginas }, (_, i) =>
+          '<button class="cdot' + (i === 0 ? ' active' : '') + '" data-pagina="' + i + '" aria-label="Página ' + (i + 1) + '"></button>').join('')
+      : '';
+
+    cirurgiaPagina = 0;
+    el.scrollLeft = 0;
+    if (cirurgiaTimer) clearInterval(cirurgiaTimer);
+    if (paginas > 1 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      cirurgiaTimer = setInterval(() => {
+        if (Date.now() < cirurgiaPausaAte) return;
+        const maxima = Math.ceil(DATA.cirurgias.length / 2) - 1;
+        cirurgiaPagina = cirurgiaPagina >= maxima ? 0 : cirurgiaPagina + 1;
+        irParaPaginaCirurgia(cirurgiaPagina);
+      }, 4000);
+    }
+  }
+
+  // anda de 2 em 2 fotos
+  function irParaPaginaCirurgia(pagina) {
+    const el = $('#cirurgiaCarrossel');
+    const alvo = el.children[Math.min(pagina * 2, el.children.length - 1)];
+    if (!alvo) return;
+    el.scrollTo({ left: alvo.offsetLeft - el.children[0].offsetLeft, behavior: 'smooth' });
+    atualizarDotsCirurgia(pagina);
+  }
+
+  function atualizarDotsCirurgia(pagina) {
+    document.querySelectorAll('#cirurgiaDots .cdot').forEach((d, i) => d.classList.toggle('active', i === pagina));
+  }
+
   let fileirasAtuais = [];
   let resizeTimer = null;
 
@@ -2462,6 +2680,7 @@
     applyConfig();
     renderMenu();
     renderNoivas();
+    renderCirurgia();
     renderTeam();
     renderTestimonials();
     renderGallery();
@@ -2651,6 +2870,31 @@
     $('#noivasGrid').addEventListener('click', (e) => {
       const item = e.target.closest('[data-noiva]');
       if (item) openLightbox(parseInt(item.dataset.noiva, 10), DATA.noivas);
+    });
+
+    // Carrossel da Cirurgia Estética: 2 fotos por vez, trocando sozinho
+    const carrosselCirurgia = $('#cirurgiaCarrossel');
+
+    carrosselCirurgia.addEventListener('scroll', () => {
+      cirurgiaPausaAte = Date.now() + 6000;
+      const itens = carrosselCirurgia.children;
+      if (itens.length < 3) return;
+      const passo = itens[2].offsetLeft - itens[0].offsetLeft;
+      if (!passo) return;
+      const pagina = Math.round(carrosselCirurgia.scrollLeft / passo);
+      if (pagina !== cirurgiaPagina) { cirurgiaPagina = pagina; atualizarDotsCirurgia(pagina); }
+    }, { passive: true });
+
+    $('#cirurgiaDots').addEventListener('click', (e) => {
+      const d = e.target.closest('[data-pagina]');
+      if (!d) return;
+      cirurgiaPausaAte = Date.now() + 8000;
+      irParaPaginaCirurgia(parseInt(d.dataset.pagina, 10));
+    });
+
+    carrosselCirurgia.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-cirurgia]');
+      if (item) openLightbox(parseInt(item.dataset.cirurgia, 10), DATA.cirurgias);
     });
 
     $('#lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex - 1); });

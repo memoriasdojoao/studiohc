@@ -11,6 +11,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="imagens/logo-studio-hc.png" fetchpriority="high">
+<script>
+  function logoFallback(img) {
+    const etapa = img.dataset.etapa || '0';
+    if (etapa === '0') { img.dataset.etapa = '1'; img.src = 'imagens/logo-studio-hc.png?t=' + Date.now(); return; }
+    if (etapa === '1') { img.dataset.etapa = '2'; img.src = 'logo-studio-hc.png'; return; }
+    const texto = document.createElement('span');
+    texto.className = 'logo-text';
+    texto.innerHTML = 'Studio <span>HC</span>';
+    img.replaceWith(texto);
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -196,7 +207,7 @@
 
 <header class="topbar">
   <a href="index.html" aria-label="Studio HC - início">
-    <img src="imagens/logo-studio-hc.png" alt="Studio HC" id="logoImg" width="378" height="160" fetchpriority="high" decoding="async">
+    <img src="imagens/logo-studio-hc.png" alt="Studio HC" id="logoImg" width="378" height="160" fetchpriority="high" decoding="async" onerror="logoFallback(this)">
   </a>
   <a href="index.html" class="voltar"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
 </header>
@@ -300,19 +311,6 @@
   }
 
   (async function init() {
-    const logo = document.getElementById('logoImg');
-    if (logo) logo.addEventListener('error', () => {
-      if (!logo.dataset.altTentado) {
-        logo.dataset.altTentado = '1';
-        logo.src = 'logo-studio-hc.png';
-        return;
-      }
-      const span = document.createElement('span');
-      span.className = 'logo-text';
-      span.innerHTML = 'Studio <span>HC</span>';
-      logo.replaceWith(span);
-    }, { once: true });
-
     const planilha = await carregarConfig();
     const cfg = Object.assign({}, D.config || {}, planilha);
 

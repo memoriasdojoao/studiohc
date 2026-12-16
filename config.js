@@ -21,6 +21,7 @@ window.SITE_CONFIG = {
     categorias: "categorias",
     servicos: "servicos",
     noivas: "noivas",
+    cirurgias: "cirurgias",
     pacotes: "pacotes",
     equipe: "equipe",
     depoimentos: "depoimentos",

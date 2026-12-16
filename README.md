@@ -97,6 +97,7 @@ Não renomeie as abas nem os cabeçalhos. Regras rápidas:
 | `categorias` | Grupos do cardápio (ordem, nome e ícone) |
 | `servicos` | Cardápio completo: categoria, serviço, preço, descrição, destaque, ativo |
 | `noivas` | Fotos da seção Dia de Noivas (`imagem`, `legenda`, `ordem`). Sem fotos, o site mostra os espaços reservados |
+| `cirurgias` | Fotos do carrossel Cirurgia Estética (`imagem`, `legenda`, `ordem`) - 2 aparecem por vez, trocando sozinhas |
 | `pacotes` | Combos/destaques: repita o nome do pacote em várias linhas, uma por item, cada item com seu preço |
 | `equipe` | Profissionais (nome, função, bio, foto, Instagram) |
 | `depoimentos` | Avaliações exibidas no carrossel |
@@ -107,6 +108,9 @@ Campos especiais da aba `config`:
 - `fundadora_nome`, `fundadora_foto` e `fundadora_historia`: alimentam a página **Helena Cristina**.
   A foto pode ser `imagens/helena.jpg` (salve o arquivo ali) ou um link de imagem.
   Para separar parágrafos da história, use Enter dentro da célula.
+- `medico_nome`, `medico_crm` e `medico_foto`: cartão do médico na seção **Cirurgia Estética**
+  (foto estática; salve em `imagens/medico.jpg` ou use um link).
+- `cirurgia_texto`: texto de apresentação da seção de Cirurgia Estética.
 
 ---
 
