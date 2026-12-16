@@ -531,17 +531,7 @@
   }
 
   .package-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .package-head h4 { font-size: 1.15rem; color: var(--dark); }
-
-  .package-total {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--primary-dark);
-    background: var(--primary-light);
-    padding: 4px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
+  .package-head h4 { font-size: 1.5rem; color: var(--dark); }
 
   .package-items { display: flex; flex-direction: column; gap: 9px; }
   .package-items li { display: flex; align-items: baseline; gap: 8px; font-size: 0.92rem; }
@@ -1911,37 +1901,11 @@
     return Array.from(mapa.values());
   }
 
-  function valorNumerico(preco) {
-    const s = String(preco || '').trim();
-    if (!s || /consultar|avalia/i.test(s)) return null;
-    const m = s.match(/\d+(?:[.,]\d+)?/);
-    return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null;
-  }
-
-  // Soma os itens do pacote. Só fica sem total se nenhum item tiver preço.
-  // "exato" é falso quando algum item é "a partir de", "60/70" ou está sem preço.
-  function totalPacote(itens) {
-    let soma = 0;
-    let tem = false;
-    let exato = true;
-    itens.forEach(i => {
-      const v = valorNumerico(i.preco);
-      const s = String(i.preco || '');
-      if (v === null) { exato = false; return; }
-      soma += v;
-      tem = true;
-      if (/a partir|\/|aproximad/i.test(s)) exato = false;
-    });
-    return tem ? { valor: soma, exato } : null;
-  }
-
   function pacoteCard(p) {
-    const total = totalPacote(p.itens);
     const url = waLink('Olá! Vim pelo site do ' + (DATA.config.marca || 'Studio HC') + ' e gostaria de agendar o pacote ' + p.nome + '. ✨');
     return '<div class="package-card">' +
       '<div class="package-head">' +
         '<h4>' + esc(p.nome) + '</h4>' +
-        (total ? '<span class="package-total">' + (total.exato ? 'Total ' : 'a partir de ') + esc(formatMoney(total.valor)) + '</span>' : '') +
       '</div>' +
       '<ul class="package-items">' +
         p.itens.map(i =>
