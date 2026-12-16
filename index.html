@@ -358,21 +358,36 @@
     margin: 40px 0 18px;
   }
 
-  .search-box { position: relative; flex: 1 1 320px; max-width: 430px; }
+  .search-box { position: relative; flex: 1 1 320px; max-width: 520px; }
 
   .search-box input {
     width: 100%;
-    padding: 14px 18px 14px 46px;
+    padding: 16px 20px 16px 52px;
     border-radius: 50px;
-    border: 2px solid var(--border);
+    border: 2px solid var(--primary);
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     background: var(--white);
+    box-shadow: 0 8px 22px rgba(184, 145, 47, 0.14);
     transition: var(--transition);
   }
 
-  .search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(212,80,135,0.1); }
-  .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+  .search-box input::placeholder { color: var(--gray); }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 0 4px rgba(184, 145, 47, 0.14), 0 10px 26px rgba(184, 145, 47, 0.18);
+  }
+
+  .search-box i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+  }
 
   .chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
@@ -454,7 +469,7 @@
     text-align: left;
   }
 
-  .menu-group.collapsed .menu-group-head { border-bottom-color: transparent; }
+  .menu-group:not(.open) .menu-group-head { border-bottom-color: transparent; }
 
   .menu-group-icon {
     width: 42px; height: 42px;
@@ -483,6 +498,23 @@
     border-radius: 20px;
   }
 
+  .menu-vermais {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(184, 145, 47, 0.3);
+    animation: vermaisPulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes vermaisPulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(184, 145, 47, 0.3); }
+    50% { box-shadow: 0 4px 18px rgba(184, 145, 47, 0.55); }
+  }
+
   .menu-chevron {
     margin-left: 4px;
     color: var(--primary-dark);
@@ -490,7 +522,7 @@
     transition: transform 0.3s;
   }
 
-  .menu-group.collapsed .menu-chevron { transform: rotate(-90deg); }
+  .menu-group:not(.open) .menu-chevron { transform: rotate(-90deg); }
 
   .menu-list {
     padding-top: 14px;
@@ -499,7 +531,7 @@
     gap: 8px 28px;
   }
 
-  .menu-group.collapsed .menu-list { display: none; }
+  .menu-group:not(.open) .menu-list { display: none; }
 
   .menu-item {
     display: flex;
@@ -729,7 +761,7 @@
 
   .team-member:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
 
-  .team-photo { position: relative; height: 300px; overflow: hidden; background: var(--primary-light); }
+  .team-photo { position: relative; height: 220px; overflow: hidden; background: var(--primary-light); }
   .team-photo img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
   .team-photo .initials {
     width: 100%; height: 100%;
@@ -1362,6 +1394,7 @@
     .booking-info { flex-direction: column; gap: 16px; }
     .testimonial-slide { padding: 24px 8px; }
     .whatsapp-btn { width: 54px; height: 54px; font-size: 1.5rem; }
+    .logo img { height: 36px; }
   }
 
   @media (max-width: 600px) {
@@ -1685,7 +1718,7 @@
   let DATA = null;
   let CATS = [];
   let SERVICES_BY_ID = {};
-  const UI = { cat: 'todos', q: '', collapsed: new Set() };
+  const UI = { cat: 'todos', q: '', abertos: new Set(['__pacotes__']) };
   let testimonialIndex = 0;
   let testimonialTimer = null;
   let lightboxIndex = 0;
@@ -2079,11 +2112,12 @@
 
     let html = '';
     if (pacotes.length) {
-      const recolhido = !buscando && UI.collapsed.has('__pacotes__');
-      html += '<div class="menu-group' + (recolhido ? ' collapsed' : '') + '" data-group="__pacotes__">' +
-        '<button class="menu-group-head" type="button" data-toggle-cat="__pacotes__" aria-expanded="' + (!recolhido) + '" aria-controls="grupo-pacotes">' +
+      const aberto = buscando || UI.abertos.has('__pacotes__');
+      html += '<div class="menu-group' + (aberto ? ' open' : '') + '" data-group="__pacotes__">' +
+        '<button class="menu-group-head" type="button" data-toggle-cat="__pacotes__" aria-expanded="' + aberto + '" aria-controls="grupo-pacotes">' +
           '<span class="menu-group-icon"><i class="fa-solid fa-gift"></i></span>' +
           '<span class="menu-group-title">Combos &amp; Pacotes</span>' +
+          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '>Ver mais</span>' +
           '<span class="menu-group-count">' + pacotes.length + '</span>' +
           '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
         '</button>' +
@@ -2096,11 +2130,12 @@
       .filter(g => g.itens.length);
 
     html += grupos.map((g, gi) => {
-      const recolhido = !buscando && UI.collapsed.has(g.cat.nome);
-      return '<div class="menu-group' + (recolhido ? ' collapsed' : '') + '" data-group="' + esc(g.cat.nome) + '">' +
-        '<button class="menu-group-head" type="button" data-toggle-cat="' + esc(g.cat.nome) + '" aria-expanded="' + (!recolhido) + '" aria-controls="grupo-' + gi + '">' +
+      const aberto = buscando || UI.abertos.has(g.cat.nome);
+      return '<div class="menu-group' + (aberto ? ' open' : '') + '" data-group="' + esc(g.cat.nome) + '">' +
+        '<button class="menu-group-head" type="button" data-toggle-cat="' + esc(g.cat.nome) + '" aria-expanded="' + aberto + '" aria-controls="grupo-' + gi + '">' +
           '<span class="menu-group-icon"><i class="fa-solid ' + esc(g.cat.icone) + '"></i></span>' +
           '<span class="menu-group-title">' + esc(g.cat.nome) + '</span>' +
+          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '>Ver mais</span>' +
           '<span class="menu-group-count">' + g.itens.length + '</span>' +
           '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
         '</button>' +
@@ -2122,21 +2157,23 @@
 
   function updateToggleAllLabel() {
     const grupos = Array.from(document.querySelectorAll('.menu-group'));
-    const todosRecolhidos = grupos.length > 0 && grupos.every(g => g.classList.contains('collapsed'));
-    $('#toggleGroups').innerHTML = todosRecolhidos
-      ? '<i class="fa-solid fa-chevron-down"></i> Expandir tudo'
-      : '<i class="fa-solid fa-chevron-up"></i> Minimizar tudo';
+    const algumAberto = grupos.some(g => g.classList.contains('open'));
+    $('#toggleGroups').innerHTML = algumAberto
+      ? '<i class="fa-solid fa-chevron-up"></i> Minimizar tudo'
+      : '<i class="fa-solid fa-chevron-down"></i> Expandir tudo';
   }
 
   function toggleCat(nome) {
-    if (UI.collapsed.has(nome)) UI.collapsed.delete(nome);
-    else UI.collapsed.add(nome);
+    if (UI.abertos.has(nome)) UI.abertos.delete(nome);
+    else UI.abertos.add(nome);
 
     const grupo = Array.from(document.querySelectorAll('.menu-group')).find(g => g.dataset.group === nome);
     if (grupo) {
-      const recolhido = UI.collapsed.has(nome);
-      grupo.classList.toggle('collapsed', recolhido);
-      grupo.querySelector('.menu-group-head').setAttribute('aria-expanded', String(!recolhido));
+      const aberto = UI.abertos.has(nome);
+      grupo.classList.toggle('open', aberto);
+      grupo.querySelector('.menu-group-head').setAttribute('aria-expanded', String(aberto));
+      const selo = grupo.querySelector('.menu-vermais');
+      if (selo) selo.hidden = aberto;
     }
     updateToggleAllLabel();
   }
@@ -2144,13 +2181,15 @@
   function toggleAllGroups() {
     const grupos = Array.from(document.querySelectorAll('.menu-group'));
     if (!grupos.length) return;
-    const recolher = !grupos.every(g => g.classList.contains('collapsed'));
+    const abrir = !grupos.some(g => g.classList.contains('open'));
     grupos.forEach(g => {
       const nome = g.dataset.group;
-      if (recolher) UI.collapsed.add(nome);
-      else UI.collapsed.delete(nome);
-      g.classList.toggle('collapsed', recolher);
-      g.querySelector('.menu-group-head').setAttribute('aria-expanded', String(!recolher));
+      if (abrir) UI.abertos.add(nome);
+      else UI.abertos.delete(nome);
+      g.classList.toggle('open', abrir);
+      g.querySelector('.menu-group-head').setAttribute('aria-expanded', String(abrir));
+      const selo = g.querySelector('.menu-vermais');
+      if (selo) selo.hidden = abrir;
     });
     updateToggleAllLabel();
   }
@@ -2422,6 +2461,7 @@
       const chip = e.target.closest('[data-cat]');
       if (!chip) return;
       UI.cat = chip.dataset.cat;
+      if (UI.cat !== 'todos') UI.abertos.add(UI.cat);
       renderMenu();
     });
 
