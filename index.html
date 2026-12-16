@@ -235,7 +235,21 @@
 
   .nav-links a.nav-destaque::after { background: var(--accent-dark); }
 
-  .mobile-menu { display: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; background: none; border: none; }
+  .mobile-menu {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+    color: var(--dark);
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    touch-action: manipulation;
+    transition: background 0.2s;
+  }
+  .mobile-menu:active { background: var(--primary-light); }
 
   /* ========== HERO ========== */
   .hero {
@@ -924,7 +938,58 @@
     background: var(--white);
     border: 1px solid var(--border);
     transition: var(--transition);
+    cursor: pointer;
   }
+
+  .team-member:active { transform: scale(0.98); }
+
+  .team-mais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .team-mais i { font-size: 0.65rem; transition: transform 0.3s; }
+  .team-member:hover .team-mais i { transform: translateX(3px); }
+
+  .equipe-modal-foto {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary-light);
+    margin-bottom: 14px;
+  }
+
+  .equipe-modal-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+  .equipe-modal-iniciais {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+  }
+
+  .equipe-modal-funcao { color: var(--accent-dark); font-weight: 600; margin-bottom: 10px; }
+
+  .btn-insta {
+    width: 100%;
+    margin-top: 10px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: var(--white);
+    box-shadow: 0 8px 22px rgba(220, 39, 67, 0.3);
+  }
+
+  .btn-insta:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(220, 39, 67, 0.4); }
 
   .team-member:hover { box-shadow: var(--shadow); }
 
@@ -1215,14 +1280,14 @@
   .social-links { display: flex; gap: 14px; margin-top: 34px; justify-content: center; }
 
   .social-links a {
-    width: 46px; height: 46px;
+    width: 54px; height: 54px;
     background: var(--light-gray);
     border: 1px solid var(--border);
     border-radius: 50%;
     display: grid;
     place-items: center;
     color: var(--dark);
-    font-size: 1.1rem;
+    font-size: 1.35rem;
     transition: var(--transition);
   }
 
@@ -1539,7 +1604,7 @@
       overscroll-behavior: contain;
     }
     .nav-links.active { display: flex; }
-    .mobile-menu { display: block; }
+    .mobile-menu { display: grid; }
     .hero { padding-top: 140px; }
     .hero-grid { grid-template-columns: 1fr; gap: 70px; }
     .hero-media { max-width: 480px; margin: 0 auto; }
@@ -1664,7 +1729,7 @@
       <a href="#agendamento" class="btn btn-primary btn-nav">Agendar</a>
     </nav>
 
-    <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false">
+    <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
       <i class="fa-solid fa-bars"></i>
     </button>
   </div>
@@ -1999,7 +2064,12 @@
     const headers = rows[0].map(h => String(h).trim());
     return rows.slice(1).map(r => {
       const o = {};
-      headers.forEach((h, i) => { if (h) o[h] = String(r[i] == null ? '' : r[i]).trim(); });
+      headers.forEach((h, i) => {
+        const valor = String(r[i] == null ? '' : r[i]).trim();
+        if (h) o[h] = valor;
+        // coluna sem cabeçalho: guarda pela posição para não perder o conteúdo
+        else if (valor !== '') o['coluna' + (i + 1)] = valor;
+      });
       return o;
     }).filter(o => Object.values(o).some(v => v !== ''));
   }
@@ -2170,7 +2240,8 @@
     const pacotes = (r.pacotes || []).map(p => ({
       pacote: String(p.pacote || '').trim(),
       item: String(p.item || '').trim(),
-      preco: String(p.preco || '').trim(),
+      // aceita "preco", "preço", "valor" ou a 3ª coluna sem cabeçalho
+      preco: String(p.preco || p['preço'] || p.valor || p['valor'] || p.coluna3 || '').trim(),
       descricao: String(p.descricao || '').trim()
     })).filter(p => p.pacote && p.item);
 
@@ -2553,13 +2624,33 @@
 
   function cardEquipe(m) {
     const iniciais = m.nome.split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
-    return '<div class="team-member">' +
+    const indice = DATA.equipe.indexOf(m);
+    return '<div class="team-member" data-membro="' + indice + '" role="button" tabindex="0" aria-label="Ver detalhes de ' + esc(m.nome) + '">' +
       '<div class="team-photo">' +
         (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nome) + '" decoding="async">' : '<div class="initials">' + esc(iniciais) + '</div>') +
-        (m.instagram ? '<div class="team-social"><a href="' + esc(m.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram de ' + esc(m.nome) + '"><i class="fa-brands fa-instagram"></i></a></div>' : '') +
       '</div>' +
       '<div class="team-info"><h3>' + esc(m.nome) + '</h3><span>' + esc(m.funcao) + '</span>' + (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') + '</div>' +
+      '<span class="team-mais">Ver mais <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>' +
     '</div>';
+  }
+
+  function abrirEquipe(indice) {
+    const m = DATA.equipe[indice];
+    if (!m) return;
+    const iniciais = m.nome.split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
+
+    $('#modalContent').innerHTML =
+      '<div class="equipe-modal-foto">' +
+        (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nome) + '" decoding="async">' : '<div class="equipe-modal-iniciais">' + esc(iniciais) + '</div>') +
+      '</div>' +
+      '<span class="modal-cat">Equipe</span>' +
+      '<h3 id="serviceModalTitle">' + esc(m.nome) + '</h3>' +
+      '<p class="equipe-modal-funcao">' + esc(m.funcao) + '</p>' +
+      (m.bio ? '<p>' + esc(m.bio) + '</p>' : '') +
+      (m.instagram ? '<a class="btn btn-insta" href="' + esc(m.instagram) + '" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>' : '');
+
+    $('#serviceModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
 
   // Recalcula larguras e preenche as fileiras (3 por fileira no PC, 2 no celular)
@@ -2876,6 +2967,20 @@
     $('#noivasGrid').addEventListener('click', (e) => {
       const item = e.target.closest('[data-noiva]');
       if (item) openLightbox(parseInt(item.dataset.noiva, 10), DATA.noivas);
+    });
+
+    // Equipe: abrir o card com a descrição completa e o Instagram
+    $('#teamRows').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-membro]');
+      if (card) abrirEquipe(parseInt(card.dataset.membro, 10));
+    });
+
+    $('#teamRows').addEventListener('keydown', (e) => {
+      const card = e.target.closest('[data-membro]');
+      if (card && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        abrirEquipe(parseInt(card.dataset.membro, 10));
+      }
     });
 
     // Carrossel da Cirurgia Estética: 2 fotos por vez, trocando sozinho
