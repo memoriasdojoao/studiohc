@@ -19,7 +19,10 @@ window.DADOS_PADRAO = {
     "facebook": "",
     "tiktok": "",
     "rodape_texto": "Salão de beleza e estética em Rio Negro - PR, com acolhimento, cuidado e profissionais apaixonadas pelo que fazem.",
-    "aviso_agendamento": "Fale com a gente pelo WhatsApp para agendar seu horário, tirar dúvidas ou escolher o melhor procedimento."
+    "aviso_agendamento": "Fale com a gente pelo WhatsApp para agendar seu horário, tirar dúvidas ou escolher o melhor procedimento.",
+    "fundadora_nome": "Helena Cristina",
+    "fundadora_foto": "imagens/helena.jpg",
+    "fundadora_historia": "Helena Cristina é a fundadora e dona do Studio HC, salão de beleza e estética em Rio Negro - PR. Foi ela quem imaginou esse espaço, pensado para cuidar da beleza e da autoestima de cada cliente que chega."
   },
   "categorias": [
     {
@@ -893,6 +896,44 @@ window.DADOS_PADRAO = {
       "itens": "Corte e escova ilimitados;Unhas ilimitadas;1 maquiagem mensal;1 estética facial;Desconto 30% em serviços",
       "destaque": "NAO",
       "ativo": "SIM"
+    }
+  ],
+  "pacotes": [
+    {
+      "pacote": "Combo Noiva",
+      "item": "Maquiagem",
+      "preco": "R$ 170",
+      "descricao": ""
+    },
+    {
+      "pacote": "Combo Noiva",
+      "item": "Penteado Preso",
+      "preco": "R$ 200",
+      "descricao": ""
+    },
+    {
+      "pacote": "Combo Noiva",
+      "item": "Manicure + Pedicure",
+      "preco": "R$ 80",
+      "descricao": ""
+    },
+    {
+      "pacote": "Dia de Beleza",
+      "item": "Corte Feminino",
+      "preco": "R$ 120",
+      "descricao": ""
+    },
+    {
+      "pacote": "Dia de Beleza",
+      "item": "Hidratação",
+      "preco": "R$ 120",
+      "descricao": ""
+    },
+    {
+      "pacote": "Dia de Beleza",
+      "item": "Design Sobrancelha",
+      "preco": "R$ 40",
+      "descricao": ""
     }
   ],
   "equipe": [

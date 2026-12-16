@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helena Cristina | Studio HC</title>
+<meta name="description" content="Conheça Helena Cristina, fundadora do Studio HC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #b8912f;
+    --primary-dark: #8f6f1d;
+    --primary-light: #f7efda;
+    --accent: #d7779d;
+    --accent-dark: #b85579;
+    --accent-light: #fbe9ef;
+    --dark: #1b1613;
+    --gray: #6b6459;
+    --cream: #faf7f1;
+    --white: #ffffff;
+    --border: #e9e1d2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px clamp(20px, 5vw, 60px);
+    background: rgba(255,255,255,0.8);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar img { height: 38px; width: auto; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
+  .logo-text span { color: var(--primary); }
+  .voltar {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+  .voltar:hover { color: var(--primary-dark); }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(40px, 7vw, 90px) clamp(20px, 5vw, 40px);
+  }
+
+  .founder {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) 1.15fr;
+    gap: clamp(36px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .foto-moldura { position: relative; }
+  .foto-moldura::before {
+    content: '';
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border: 2px solid rgba(184, 145, 47, 0.45);
+    border-radius: 24px;
+  }
+  .foto-area {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #f7efda, #fbe9ef);
+    box-shadow: 0 24px 60px rgba(35, 27, 14, 0.12);
+  }
+  .foto-area img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .foto-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 24px;
+    color: var(--gray);
+    border: 2px dashed rgba(184, 145, 47, 0.5);
+    border-radius: 24px;
+  }
+  .foto-placeholder i { font-size: 2rem; color: var(--primary); margin-bottom: 6px; }
+  .foto-placeholder strong { color: var(--dark); font-size: 1rem; }
+  .foto-placeholder span { font-size: 0.85rem; }
+  .foto-placeholder code {
+    background: rgba(255,255,255,0.7);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.05;
+    color: var(--dark);
+  }
+  h1::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 22px 0;
+  }
+  .sub { color: var(--primary-dark); font-weight: 600; margin-top: -6px; margin-bottom: 24px; }
+  .historia p { color: #4a443c; margin-bottom: 16px; font-size: 1.02rem; }
+  .historia p.vazio { font-style: italic; color: var(--gray); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 13px 28px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #cda446, var(--primary));
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(184, 145, 47, 0.35);
+    transition: all 0.35s ease;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(184, 145, 47, 0.45); }
+
+  footer {
+    text-align: center;
+    padding: 26px 20px;
+    color: var(--gray);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--primary-dark); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .founder { grid-template-columns: 1fr; }
+    .foto-moldura { max-width: 380px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" aria-label="Studio HC - início">
+    <img src="logo-studio-hc.png" alt="Studio HC" id="logoImg">
+  </a>
+  <a href="index.html" class="voltar"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
+</header>
+
+<main>
+  <section class="founder">
+    <div class="foto-moldura">
+      <div class="foto-area" id="fotoArea">
+        <div class="foto-placeholder" id="fotoPlaceholder">
+          <i class="fa-regular fa-image"></i>
+          <strong>Espaço para a foto</strong>
+          <span>Salve a imagem em <code>imagens/helena.jpg</code><br>ou ajuste o caminho na planilha (<code>fundadora_foto</code>)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="texto">
+      <span class="kicker"><i class="fa-solid fa-heart"></i> Nossa fundadora</span>
+      <h1 id="nome">Helena Cristina</h1>
+      <p class="sub" id="funcao">Dona do Studio HC</p>
+      <div class="historia" id="historia"></div>
+      <a class="btn" href="index.html#servicos">Conhecer os serviços <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; <span id="ano"></span> Studio HC · <a href="index.html">Voltar ao site</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="dados-padrao.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const SITE = window.SITE_CONFIG || {};
+  const D = window.DADOS_PADRAO || { config: {} };
+  const TABS = SITE.TABS || { config: 'config' };
+  const $ = (s) => document.querySelector(s);
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function parseCSV(text) {
+    text = String(text || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [], field = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += c;
+      } else if (c === '"') {
+        inQuotes = true;
+      } else if (c === ',') {
+        row.push(field); field = '';
+      } else if (c === '\n') {
+        row.push(field); rows.push(row); row = []; field = '';
+      } else if (c !== '\r') {
+        field += c;
+      }
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(v => String(v).trim() !== ''));
+  }
+
+  async function carregarConfig() {
+    const id = String(SITE.SHEET_ID || '').trim();
+    if (!id) return {};
+    try {
+      const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(id) +
+        '/gviz/tq?tqx=out:csv&headers=0&sheet=' + encodeURIComponent(TABS.config || 'config');
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return {};
+      const rows = parseCSV(await res.text());
+      const cfg = {};
+      rows.slice(1).forEach(r => {
+        const k = String(r[0] || '').trim();
+        if (k) cfg[k] = String(r[1] == null ? '' : r[1]).trim();
+      });
+      return cfg;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function montarFoto(foto, nome) {
+    if (!foto) return;
+    const area = $('#fotoArea');
+    const img = document.createElement('img');
+    img.alt = 'Foto de ' + nome;
+    img.onerror = () => img.remove();
+    img.src = foto;
+    area.appendChild(img);
+  }
+
+  (async function init() {
+    const logo = document.getElementById('logoImg');
+    if (logo) logo.addEventListener('error', () => {
+      const span = document.createElement('span');
+      span.className = 'logo-text';
+      span.innerHTML = 'Studio <span>HC</span>';
+      logo.replaceWith(span);
+    }, { once: true });
+
+    const planilha = await carregarConfig();
+    const cfg = Object.assign({}, D.config || {}, planilha);
+
+    const nome = cfg.fundadora_nome || 'Helena Cristina';
+    document.title = nome + ' | Studio HC';
+    $('#nome').textContent = nome;
+
+    const historia = String(cfg.fundadora_historia || '').trim();
+    $('#historia').innerHTML = historia
+      ? historia.split(/\n+/).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('')
+      : '<p class="vazio">A história de Helena Cristina ainda está sendo escrita.</p>';
+
+    montarFoto(String(cfg.fundadora_foto || '').trim(), nome);
+    $('#ano').textContent = new Date().getFullYear();
+  })();
+})();
+</script>
+
+</body>
+</html>

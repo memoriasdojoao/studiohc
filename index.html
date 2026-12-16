@@ -511,6 +511,37 @@
 
   .menu-price { font-weight: 700; color: var(--primary-dark); white-space: nowrap; font-size: 0.92rem; }
 
+  /* Pacotes / combos */
+  .packages-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  .package-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fffdf8, var(--white));
+  }
+
+  .package-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .package-head h4 { font-size: 1.15rem; color: var(--dark); }
+
+  .package-total {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .package-items { display: flex; flex-direction: column; gap: 9px; }
+  .package-items li { display: flex; align-items: baseline; gap: 8px; font-size: 0.92rem; }
+  .package-item-name { color: var(--dark); }
+  .package-btn { margin-top: auto; width: 100%; padding: 11px 16px; font-size: 0.9rem; }
+
   .menu-empty {
     text-align: center;
     padding: 60px 20px;
@@ -1198,6 +1229,7 @@
       <a href="#galeria">Galeria</a>
       <a href="#planos">Planos</a>
       <a href="#equipe">Equipe</a>
+      <a href="helena-cristina.html">Helena</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#contato">Contato</a>
       <a href="#agendamento" class="btn btn-primary btn-nav">Agendar</a>
@@ -1426,7 +1458,20 @@
   const SITE = window.SITE_CONFIG || {};
   const DEFAULTS = window.DADOS_PADRAO || { config: {}, categorias: [], servicos: [], planos: [], equipe: [], depoimentos: [], galeria: [] };
   const TABS = SITE.TABS || { config: 'config', categorias: 'categorias', servicos: 'servicos', planos: 'planos', equipe: 'equipe', depoimentos: 'depoimentos', galeria: 'galeria' };
-  const CACHE_KEY = 'studiohc_planilha_cache_v1';
+  const CACHE_KEY = 'studiohc_planilha_cache_v2';
+
+  // Coluna que cada aba precisa ter para ser aceita.
+  // Protege contra aba inexistente: o Google responde devolvendo a primeira aba da planilha.
+  const CAMPOS_ABAS = {
+    config: 'chave',
+    categorias: 'nome',
+    servicos: 'servico',
+    planos: 'nome',
+    pacotes: 'pacote',
+    equipe: 'nome',
+    depoimentos: 'texto',
+    galeria: 'imagem'
+  };
 
   let DATA = null;
   let CATS = [];
@@ -1558,6 +1603,7 @@
       categorias: clone(DEFAULTS.categorias || []),
       servicos: clone(DEFAULTS.servicos || []),
       planos: clone(DEFAULTS.planos || []),
+      pacotes: clone(DEFAULTS.pacotes || []),
       equipe: clone(DEFAULTS.equipe || []),
       depoimentos: clone(DEFAULTS.depoimentos || []),
       galeria: clone(DEFAULTS.galeria || [])
@@ -1591,10 +1637,15 @@
     let ok = 0;
     settled.forEach((r, i) => {
       const key = entries[i][0];
-      if (r.status === 'fulfilled' && r.value.length) {
-        raw[key] = key === 'config' ? configFromRows(r.value) : rowsToObjects(r.value);
-        ok++;
-      }
+      if (r.status !== 'fulfilled' || !r.value.length) return;
+      const convertido = key === 'config' ? configFromRows(r.value) : rowsToObjects(r.value);
+      const campo = CAMPOS_ABAS[key];
+      const valida = key === 'config'
+        ? Object.keys(convertido).length > 0
+        : convertido.length > 0 && (!campo || Object.prototype.hasOwnProperty.call(convertido[0], campo));
+      if (!valida) return;
+      raw[key] = convertido;
+      ok++;
     });
     if (!ok) throw new Error('Nenhuma aba pôde ser lida');
     return raw;
@@ -1638,6 +1689,13 @@
       ativo: p.ativo === undefined || p.ativo === '' ? true : isSim(p.ativo)
     })).filter(p => p.nome && p.ativo);
 
+    const pacotes = (r.pacotes || []).map(p => ({
+      pacote: String(p.pacote || '').trim(),
+      item: String(p.item || '').trim(),
+      preco: String(p.preco || '').trim(),
+      descricao: String(p.descricao || '').trim()
+    })).filter(p => p.pacote && p.item);
+
     const equipe = (r.equipe || []).map(m => ({
       nome: String(m.nome || '').trim(),
       funcao: String(m.funcao || '').trim(),
@@ -1661,7 +1719,7 @@
       ativo: g.ativo === undefined || g.ativo === '' ? true : isSim(g.ativo)
     })).filter(g => g.imagem && g.ativo).sort((a, b) => a.ordem - b.ordem);
 
-    return { config: cfg, categorias, servicos, planos, equipe, depoimentos, galeria };
+    return { config: cfg, categorias, servicos, planos, pacotes, equipe, depoimentos, galeria };
   }
 
   // ============================================================
@@ -1760,6 +1818,47 @@
     renderMenuList();
   }
 
+  function agruparPacotes(lista) {
+    const mapa = new Map();
+    (lista || []).forEach(p => {
+      if (!mapa.has(p.pacote)) mapa.set(p.pacote, { nome: p.pacote, itens: [] });
+      mapa.get(p.pacote).itens.push(p);
+    });
+    return Array.from(mapa.values());
+  }
+
+  function valorNumerico(preco) {
+    const s = String(preco || '').trim();
+    if (!s || s.includes('/')) return null;
+    const m = s.match(/(\d+(?:[.,]\d+)?)/);
+    return m ? parseFloat(m[1].replace(/\./g, '').replace(',', '.')) : null;
+  }
+
+  function totalPacote(itens) {
+    const valores = itens.map(i => valorNumerico(i.preco));
+    if (!valores.length || valores.some(v => v === null)) return null;
+    return valores.reduce((a, b) => a + b, 0);
+  }
+
+  function pacoteCard(p) {
+    const total = totalPacote(p.itens);
+    const url = waLink('Olá! Vim pelo site do ' + (DATA.config.marca || 'Studio HC') + ' e gostaria de agendar o pacote ' + p.nome + '. ✨');
+    return '<div class="package-card">' +
+      '<div class="package-head">' +
+        '<h4>' + esc(p.nome) + '</h4>' +
+        (total ? '<span class="package-total">Total ' + esc(formatMoney(total)) + '</span>' : '') +
+      '</div>' +
+      '<ul class="package-items">' +
+        p.itens.map(i =>
+          '<li><span class="package-item-name">' + esc(i.item) + '</span>' +
+          '<span class="menu-dots" aria-hidden="true"></span>' +
+          '<span class="menu-price">' + esc(formatMoney(i.preco)) + '</span></li>'
+        ).join('') +
+      '</ul>' +
+      (url ? '<a class="btn btn-wa package-btn" href="' + esc(url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Agendar pacote</a>' : '') +
+    '</div>';
+  }
+
   function renderMenuList() {
     const q = norm(UI.q);
     const filtered = DATA.servicos.filter(s =>
@@ -1767,25 +1866,45 @@
       (!q || norm(s.servico).includes(q) || norm(s.categoria).includes(q))
     );
 
-    $('#menuCount').textContent = filtered.length === 1
-      ? '1 procedimento encontrado'
-      : filtered.length + ' procedimentos' + (q ? ' encontrados' : ' disponíveis');
+    const buscando = !!q;
+    const pacotes = agruparPacotes(DATA.pacotes).filter(p =>
+      UI.cat === 'todos' &&
+      (!q || norm(p.nome).includes(q) || p.itens.some(i => norm(i.item).includes(q)))
+    );
 
-    if (!filtered.length) {
+    let contagem = filtered.length === 1 ? '1 procedimento' : filtered.length + ' procedimentos';
+    contagem += q ? ' encontrado' + (filtered.length === 1 ? '' : 's') : ' disponíveis';
+    if (pacotes.length) contagem += ' · ' + pacotes.length + (pacotes.length === 1 ? ' pacote' : ' pacotes');
+    $('#menuCount').textContent = contagem;
+
+    if (!filtered.length && !pacotes.length) {
       $('#menuGroups').innerHTML =
         '<div class="menu-empty"><i class="fa-solid fa-magnifying-glass"></i>' +
         '<strong>Nenhum serviço encontrado</strong><br>Tente outra busca ou escolha outra categoria.</div>';
       return;
     }
 
+    $('#toggleGroups').hidden = buscando;
+
+    let html = '';
+    if (pacotes.length) {
+      const recolhido = !buscando && UI.collapsed.has('__pacotes__');
+      html += '<div class="menu-group' + (recolhido ? ' collapsed' : '') + '" data-group="__pacotes__">' +
+        '<button class="menu-group-head" type="button" data-toggle-cat="__pacotes__" aria-expanded="' + (!recolhido) + '" aria-controls="grupo-pacotes">' +
+          '<span class="menu-group-icon"><i class="fa-solid fa-gift"></i></span>' +
+          '<span class="menu-group-title">Combos &amp; Pacotes</span>' +
+          '<span class="menu-group-count">' + pacotes.length + '</span>' +
+          '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
+        '</button>' +
+        '<div class="menu-list packages-grid" id="grupo-pacotes">' + pacotes.map(pacoteCard).join('') + '</div>' +
+      '</div>';
+    }
+
     const grupos = DATA.categorias
       .map(c => ({ cat: c, itens: filtered.filter(s => s.categoria === c.nome) }))
       .filter(g => g.itens.length);
 
-    const buscando = !!q;
-    $('#toggleGroups').hidden = buscando;
-
-    $('#menuGroups').innerHTML = grupos.map((g, gi) => {
+    html += grupos.map((g, gi) => {
       const recolhido = !buscando && UI.collapsed.has(g.cat.nome);
       return '<div class="menu-group' + (recolhido ? ' collapsed' : '') + '" data-group="' + esc(g.cat.nome) + '">' +
         '<button class="menu-group-head" type="button" data-toggle-cat="' + esc(g.cat.nome) + '" aria-expanded="' + (!recolhido) + '" aria-controls="grupo-' + gi + '">' +
@@ -1806,6 +1925,7 @@
       '</div>';
     }).join('');
 
+    $('#menuGroups').innerHTML = html;
     updateToggleAllLabel();
   }
 

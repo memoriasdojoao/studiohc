@@ -10,6 +10,7 @@ Atualizou a planilha? Todos veem a mudança ao recarregar o site. Sem programar.
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | O site (design, textos estruturais e lógica) |
+| `helena-cristina.html` | Página da fundadora (história + foto) |
 | `config.js` | Onde vai o ID da planilha do Google |
 | `dados-padrao.js` | Cópia local do cardápio (gerada do script), usada se a planilha não carregar |
 | `planilha/StudioHC-Cardapio.xlsx` | A planilha pronta para importar no Google Sheets |
@@ -52,8 +53,13 @@ A planilha já está preenchida. Se um dia precisar recriar as abas:
 
 1. Baixe/abra `planilha/StudioHC-Cardapio.xlsx`.
 2. No Google Sheets: **Arquivo > Importar > Enviar** esse arquivo.
-3. Em "Importar dados", escolha **Substituir planilha** (isso cria as abas `config`, `categorias`, `servicos`, `planos`, `equipe`, `depoimentos`, `galeria`).
+3. Em "Importar dados", escolha **Substituir planilha** (isso cria as abas `config`, `categorias`, `servicos`, `planos`, `pacotes`, `equipe`, `depoimentos`, `galeria`).
 4. Pronto: o site passa a ler tudo de lá.
+
+> Se a planilha no Google já existir e você não quiser substituir tudo, adicione só o que falta:
+> uma aba nova chamada `pacotes` (colunas `pacote | item | preco | descricao`) e, na aba `config`,
+> as linhas `fundadora_nome`, `fundadora_foto` e `fundadora_historia`.
+> Enquanto não fizer isso, o site usa os exemplos locais do `dados-padrao.js` sem quebrar.
 
 > Dica: a aba **LEIA-ME** dentro da planilha repete essas instruções.
 
@@ -90,9 +96,16 @@ Não renomeie as abas nem os cabeçalhos. Regras rápidas:
 | `categorias` | Grupos do cardápio (ordem, nome e ícone) |
 | `servicos` | Cardápio completo: categoria, serviço, preço, descrição, destaque, ativo |
 | `planos` | Planos/assinaturas exibidos na seção Planos |
+| `pacotes` | Combos/destaques: repita o nome do pacote em várias linhas, uma por item, cada item com seu preço |
 | `equipe` | Profissionais (nome, função, bio, foto, Instagram) |
 | `depoimentos` | Avaliações exibidas no carrossel |
 | `galeria` | Fotos da galeria e legenda |
+
+Campos especiais da aba `config`:
+
+- `fundadora_nome`, `fundadora_foto` e `fundadora_historia`: alimentam a página **Helena Cristina**.
+  A foto pode ser `imagens/helena.jpg` (salve o arquivo ali) ou um link de imagem.
+  Para separar parágrafos da história, use Enter dentro da célula.
 
 ---
 
@@ -114,9 +127,13 @@ O número usado vem da coluna `whatsapp` da aba `config`.
 Ainda são **exemplos** (revise na planilha antes de publicar):
 
 - `planos` (Básico/Premium/VIP)
+- `pacotes` (Combo Noiva / Dia de Beleza - ajuste nomes, itens e preços)
 - `equipe` (nomes, bios e fotos ilustrativas)
 - `galeria` e foto da capa (fotos de banco de imagens em `imagens/`)
 - `email` (vazio - preencha se tiver)
+
+> A página `helena-cristina.html` já está pronta com um texto inicial; é só escrever a história completa
+> em `fundadora_historia` e salvar a foto dela em `imagens/helena.jpg`.
 
 ---
 

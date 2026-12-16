@@ -21,6 +21,7 @@ window.SITE_CONFIG = {
     categorias: "categorias",
     servicos: "servicos",
     planos: "planos",
+    pacotes: "pacotes",
     equipe: "equipe",
     depoimentos: "depoimentos",
     galeria: "galeria"
