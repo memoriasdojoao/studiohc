@@ -147,6 +147,27 @@
   .dica i { color: var(--primary); animation: seta 1.8s ease-in-out infinite; }
   @keyframes seta { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 
+  .cta { text-align: center; margin-top: 30px; }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #5d8a6f, #355c47);
+    color: #fdfaf3;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 10px 26px rgba(53, 92, 71, 0.28);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .btn-wa:hover { transform: translateY(-3px); background: linear-gradient(135deg, #6b9a7d, #3e6b52); box-shadow: 0 16px 32px rgba(53, 92, 71, 0.38); }
+  .btn-wa i { font-size: 1.2rem; }
+
   .vazio {
     text-align: center;
     color: var(--gray);
@@ -186,6 +207,12 @@
   <div class="trilha" id="trilha" aria-label="Fotos de cirurgia estética"></div>
 
   <p class="dica" id="dica" hidden><i class="fa-solid fa-arrows-left-right"></i> Arraste para o lado para ver todas</p>
+
+  <div class="cta">
+    <a class="btn-wa" id="botaoWhats" href="#" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> Agende seu horário
+    </a>
+  </div>
 </main>
 
 <footer>
@@ -292,6 +319,15 @@
       : '<div class="vazio"><i class="fa-regular fa-image"></i>Nenhuma foto cadastrada ainda.<br>Adicione na aba <strong>cirurgias</strong> da planilha.</div>';
 
     $('#dica').hidden = fotos.length < 2;
+
+    const numero = String((cfg.whatsapp || '')).replace(/\D/g, '');
+    const botao = $('#botaoWhats');
+    if (numero.length >= 10) {
+      botao.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent('Olá! Vim pelo site do ' + (cfg.marca || 'Studio HC') + ' e gostaria de agendar um horário. 💛');
+    } else {
+      botao.hidden = true;
+    }
+
     $('#ano').textContent = new Date().getFullYear();
   }
 

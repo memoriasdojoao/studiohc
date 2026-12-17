@@ -739,6 +739,15 @@
   .noivas-cta { text-align: center; margin-top: 34px; }
 
   /* ========== CIRURGIA ESTÉTICA ========== */
+  #cirurgia {
+    background:
+      radial-gradient(80% 60% at 88% 0%, rgba(184, 145, 47, 0.14), transparent 60%),
+      radial-gradient(70% 50% at 0% 100%, rgba(215, 119, 157, 0.09), transparent 60%),
+      #f5f1e7;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
   .medico-card {
     display: flex;
     align-items: center;
@@ -805,7 +814,12 @@
     will-change: transform;
   }
 
-  .cirurgia-preview:hover .cirurgia-trilho { animation-play-state: paused; }
+  /* pausa ao passar o mouse apenas em aparelhos com mouse de verdade
+     (no celular, o "hover" grudado após o toque pararia a rolagem) */
+  @media (hover: hover) and (pointer: fine) {
+    .cirurgia-preview:hover .cirurgia-trilho { animation-play-state: paused; }
+    .team-row:hover .team-track { animation-play-state: paused; }
+  }
 
   .cirurgia-mini {
     width: clamp(150px, 38vw, 240px);
@@ -930,8 +944,6 @@
     animation: teamScroll linear infinite;
     will-change: transform;
   }
-
-  .team-row:hover .team-track { animation-play-state: paused; }
 
   @keyframes teamScroll {
     from { transform: translateX(0); }
@@ -2591,6 +2603,7 @@
     }
 
     botao.hidden = false;
+    trilho.style.animation = ''; // limpa o "none" de uma renderização anterior sem fotos
     const repeticoes = Math.max(1, Math.ceil(6 / fotos.length));
     let bloco = '';
     for (let r = 0; r < repeticoes; r++) bloco += fotos.map(miniCirurgia).join('');
