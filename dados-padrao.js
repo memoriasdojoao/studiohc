@@ -876,6 +876,26 @@ window.DADOS_PADRAO = {
     }
   ],
   "noivas": [],
+  "planos": [
+    {
+      "nome": "Pérola",
+      "descricao": "O essencial para manter a beleza em dia.",
+      "itens": "1 corte de cabelo;1 manicure;1 sobrancelha",
+      "ativo": "SIM"
+    },
+    {
+      "nome": "Esmeralda",
+      "descricao": "Cuidado completo com prioridade no agendamento.",
+      "itens": "2 cortes de cabelo;2 manicure/pedicure;1 hidratação capilar;Agendamento prioritário",
+      "ativo": "SIM"
+    },
+    {
+      "nome": "Diamante",
+      "descricao": "A experiência completa do Studio HC.",
+      "itens": "Corte e escova ilimitados;Unhas ilimitadas;1 maquiagem mensal;1 estética facial",
+      "ativo": "SIM"
+    }
+  ],
   "cirurgias": [],
   "pacotes": [
     {

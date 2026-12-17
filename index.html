@@ -146,12 +146,18 @@
   .btn-outline:hover { background: var(--primary); color: var(--dark); transform: translateY(-3px); }
 
   .btn-wa {
-    background: #25d366;
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+    background: linear-gradient(135deg, #5d8a6f, #355c47);
+    color: #fdfaf3;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    letter-spacing: 0.02em;
+    box-shadow: 0 10px 26px rgba(53, 92, 71, 0.25);
   }
 
-  .btn-wa:hover { background: #1ebe57; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.45); }
+  .btn-wa:hover {
+    background: linear-gradient(135deg, #6b9a7d, #3e6b52);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(53, 92, 71, 0.35);
+  }
 
   .reveal {
     opacity: 0;
@@ -238,8 +244,9 @@
   .mobile-menu {
     display: none;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
+    margin-right: -10px;
     font-size: 1.4rem;
     color: var(--dark);
     cursor: pointer;
@@ -673,24 +680,11 @@
   .gallery-item:hover img { transform: scale(1.08); }
 
   /* ========== DIA DE NOIVAS ========== */
-  .noivas-preco {
-    display: flex;
-    width: max-content;
-    align-items: center;
-    gap: 8px;
-    margin: 26px auto;
-    padding: 8px 18px;
-    border-radius: 30px;
-    background: var(--accent-light);
-    color: var(--accent-dark);
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
   .noivas-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 18px;
+    margin-top: 36px;
   }
 
   .noivas-item {
@@ -856,7 +850,7 @@
 
   .cdot.active { width: 22px; border-radius: 4px; background: var(--primary); }
 
-  .noivas-cta .btn-wa {
+  .noivas-cta .btn {
     width: 100%;
     max-width: 420px;
     padding: 16px 32px;
@@ -1466,23 +1460,23 @@
 
   .whatsapp-btn {
     width: 60px; height: 60px;
-    background: #25d366;
+    background: linear-gradient(135deg, #5d8a6f, #355c47);
     color: var(--white);
     border-radius: 50%;
     display: grid;
     place-items: center;
     font-size: 1.7rem;
-    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 6px 20px rgba(53, 92, 71, 0.4);
     animation: pulse 2s infinite;
     transition: var(--transition);
   }
 
-  .whatsapp-btn:hover { transform: scale(1.1); background: #1ebe57; }
+  .whatsapp-btn:hover { transform: scale(1.1); background: linear-gradient(135deg, #6b9a7d, #3e6b52); }
 
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
-    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(53, 92, 71, 0.55); }
+    70% { box-shadow: 0 0 0 15px rgba(53, 92, 71, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(53, 92, 71, 0); }
   }
 
   /* ========== VOLTAR AO TOPO ========== */
@@ -1815,13 +1809,12 @@
   <div class="container">
     <h2 class="section-title reveal">Dia de Noivas</h2>
     <p class="section-subtitle reveal" id="noivasTexto"></p>
-    <p class="noivas-preco reveal"><i class="fa-solid fa-tag"></i> Valores <strong id="noivasPreco">a consultar</strong></p>
 
     <div class="noivas-grid" id="noivasGrid"></div>
 
     <div class="noivas-cta reveal">
-      <a class="btn btn-wa" id="noivasWhats" href="#" target="_blank" rel="noopener">
-        <i class="fa-brands fa-whatsapp"></i> Consultar disponibilidade
+      <a class="btn btn-primary" href="planos.html">
+        Ver planos <i class="fa-solid fa-arrow-right"></i>
       </a>
     </div>
   </div>
@@ -1918,6 +1911,7 @@
         <ul>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#noivas">Dia de Noivas</a></li>
+          <li><a href="planos.html">Planos</a></li>
           <li><a href="#cirurgia">Cirurgia Estética</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#agendamento">Agendamento</a></li>
@@ -2522,11 +2516,6 @@
   function renderNoivas() {
     const cfg = DATA.config;
     $('#noivasTexto').textContent = cfg.noivas_texto || 'Cuidado completo para o grande dia: cabelo, maquiagem, unhas e produção pensadas para você brilhar.';
-    $('#noivasPreco').textContent = cfg.noivas_preco || 'a consultar';
-
-    const link = waLink('Olá! Vim pelo site do ' + (cfg.marca || 'Studio HC') + ' e gostaria de saber mais sobre o Dia de Noivas. 💍');
-    const btn = $('#noivasWhats');
-    if (link) { btn.href = link; btn.hidden = false; } else { btn.hidden = true; }
 
     const MINIMO = 3;
     const total = Math.max(DATA.noivas.length, MINIMO);
