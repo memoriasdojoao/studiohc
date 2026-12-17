@@ -94,7 +94,7 @@
     align-items: center;
   }
 
-  .foto-moldura { position: relative; }
+  .foto-moldura { position: relative; width: 100%; }
   .foto-moldura::before {
     content: '';
     position: absolute;
@@ -104,6 +104,7 @@
   }
   .foto-area {
     position: relative;
+    width: 100%;
     aspect-ratio: 4 / 5;
     border-radius: 24px;
     overflow: hidden;
@@ -230,7 +231,7 @@
     <div class="texto">
       <span class="kicker"><i class="fa-solid fa-heart"></i> Nossa fundadora</span>
       <h1 id="nome">Helena Cristina</h1>
-      <p class="sub" id="funcao">Dona do Studio HC</p>
+      <p class="sub" id="funcao">Proprietária do Studio HC</p>
       <div class="historia" id="historia"></div>
       <a class="btn" href="index.html#servicos">Conhecer os serviços <i class="fa-solid fa-arrow-right"></i></a>
     </div>
@@ -303,13 +304,35 @@
     }
   }
 
+  function otimizarFoto(url) {
+    const m = String(url || '').match(/^(https?:\/\/i\.imgur\.com\/)([A-Za-z0-9]{5,10})\.(jpe?g|png|webp)$/i);
+    return m ? m[1] + m[2] + 'l.' + m[3] : url;
+  }
+
   function montarFoto(foto, nome) {
     if (!foto) return;
     const area = $('#fotoArea');
     const img = document.createElement('img');
     img.alt = 'Foto de ' + nome;
-    img.onerror = () => img.remove();
-    img.src = foto;
+
+    let tentouOriginal = false;
+    const otimizada = otimizarFoto(foto);
+
+    img.onerror = () => {
+      if (!tentouOriginal && otimizada !== foto) {
+        tentouOriginal = true;
+        img.src = foto;
+      } else {
+        img.remove();
+      }
+    };
+
+    img.onload = () => {
+      const reservado = $('#fotoPlaceholder');
+      if (reservado) reservado.hidden = true;
+    };
+
+    img.src = otimizada;
     area.appendChild(img);
   }
 

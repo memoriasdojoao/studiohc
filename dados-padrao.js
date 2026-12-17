@@ -22,7 +22,7 @@ window.DADOS_PADRAO = {
     "aviso_agendamento": "Fale com a gente pelo WhatsApp para agendar seu horário, tirar dúvidas ou escolher o melhor procedimento.",
     "fundadora_nome": "Helena Cristina",
     "fundadora_foto": "imagens/helena.jpg",
-    "fundadora_historia": "Helena Cristina é a fundadora e dona do Studio HC, salão de beleza e estética em Rio Negro - PR. Foi ela quem imaginou esse espaço, pensado para cuidar da beleza e da autoestima de cada cliente que chega.",
+    "fundadora_historia": "Helena Cristina é a fundadora e proprietária do Studio HC, salão de beleza e estética em Rio Negro - PR. Foi ela quem imaginou esse espaço, pensado para cuidar da beleza e da autoestima de cada cliente que chega.",
     "noivas_texto": "Cuidado completo para o grande dia: cabelo, maquiagem, unhas e produção pensadas para você brilhar.",
     "noivas_preco": "a consultar",
     "medico_nome": "Dr. Nome Sobrenome",
