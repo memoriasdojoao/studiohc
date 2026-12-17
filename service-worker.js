@@ -4,7 +4,7 @@
 //  guarda uma cópia de segurança para quando estiver offline.
 // ============================================================
 
-const CACHE = 'studio-hc-v3';
+const CACHE = 'studio-hc-v4';
 
 // Arquivos básicos guardados já na instalação
 const SHELL = [
@@ -56,7 +56,7 @@ self.addEventListener('fetch', (event) => {
   // Páginas: tenta a internet primeiro, para abrir sempre a versão nova
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(res => {
           const copia = res.clone();
           caches.open(CACHE).then(c => c.put(req, copia));
