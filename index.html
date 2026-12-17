@@ -788,42 +788,38 @@
     letter-spacing: 0.03em;
   }
 
-  .cirurgia-carrossel {
+  /* ===== Prévia das fotos: esteira rolando igual à da equipe ===== */
+  .cirurgia-preview {
     position: relative;
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .cirurgia-carrossel::-webkit-scrollbar { display: none; }
-
-  .cirurgia-item, .cirurgia-slot {
-    flex: 0 0 calc(50% - 7px);
-    scroll-snap-align: start;
-    aspect-ratio: 4/5;
-    border-radius: var(--radius);
+    margin-top: 8px;
     overflow: hidden;
+    border-radius: 18px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   }
 
-  .cirurgia-item { position: relative; border: none; padding: 0; cursor: pointer; background: var(--light-gray); }
-  .cirurgia-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .cirurgia-item:hover img { transform: scale(1.05); }
-
-  .cirurgia-item .cap {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 18px 12px 10px;
-    background: linear-gradient(transparent, rgba(27, 22, 19, 0.75));
-    color: var(--white);
-    font-size: 0.8rem;
-    text-align: left;
+  .cirurgia-trilho {
+    display: flex;
+    width: max-content;
+    animation: teamScroll linear infinite;
+    will-change: transform;
   }
 
-  .cirurgia-slot {
+  .cirurgia-preview:hover .cirurgia-trilho { animation-play-state: paused; }
+
+  .cirurgia-mini {
+    width: clamp(150px, 38vw, 240px);
+    aspect-ratio: 4/5;
+    margin-right: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--light-gray);
+    flex-shrink: 0;
+  }
+
+  .cirurgia-mini img { width: 100%; height: 100%; object-fit: cover; }
+
+  .cirurgia-mini.placeholder {
     border: 2px dashed var(--border);
     background: linear-gradient(160deg, #faf6ec, #fdf3ec);
     display: flex;
@@ -831,29 +827,41 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 16px;
-    text-align: center;
     color: var(--gray);
+    font-size: 0.78rem;
   }
 
-  .cirurgia-slot i { font-size: 1.6rem; color: var(--primary); }
-  .cirurgia-slot strong { color: var(--dark); font-size: 0.9rem; }
-  .cirurgia-slot small { font-size: 0.72rem; }
+  .cirurgia-mini.placeholder i { font-size: 1.4rem; color: var(--primary); }
 
-  .carrossel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
-
-  .cdot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: none;
-    padding: 0;
-    background: var(--border);
-    cursor: pointer;
-    transition: all 0.35s;
+  .cirurgia-overlay-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 32px rgba(35, 27, 14, 0.2);
+    transition: transform 0.3s var(--ease, ease), background 0.3s;
+    white-space: nowrap;
   }
 
-  .cdot.active { width: 22px; border-radius: 4px; background: var(--primary); }
+  .cirurgia-overlay-btn:hover {
+    background: rgba(255, 255, 255, 0.82);
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .cirurgia-overlay-btn i { color: var(--primary-dark); }
 
   .noivas-cta .btn {
     width: 100%;
@@ -1839,8 +1847,12 @@
       </div>
     </div>
 
-    <div class="cirurgia-carrossel" id="cirurgiaCarrossel" aria-label="Fotos de cirurgia estética"></div>
-    <div class="carrossel-dots" id="cirurgiaDots"></div>
+    <div class="cirurgia-preview" id="cirurgiaPreview">
+      <div class="cirurgia-trilho" id="cirurgiaTrilho"></div>
+      <a class="cirurgia-overlay-btn" id="cirurgiaVerImagens" href="cirurgia.html">
+        <i class="fa-regular fa-images" aria-hidden="true"></i> Ver imagens
+      </a>
+    </div>
   </div>
 </section>
 
@@ -2540,9 +2552,11 @@
     observeReveals();
   }
 
-  let cirurgiaTimer = null;
-  let cirurgiaPagina = 0;
-  let cirurgiaPausaAte = 0;
+  function miniCirurgia(g) {
+    return '<div class="cirurgia-mini">' +
+      '<img src="' + esc(g.imagem) + '" alt="' + esc(g.legenda || 'Cirurgia estética') + '" loading="lazy" decoding="async">' +
+    '</div>';
+  }
 
   function renderCirurgia() {
     const cfg = DATA.config;
@@ -2563,47 +2577,26 @@
       area.querySelector('.medico-foto-vazia').hidden = false;
     }, { once: true });
 
-    const el = $('#cirurgiaCarrossel');
+    // Prévia rolando, igual às fileiras da equipe
     const fotos = DATA.cirurgias;
-    el.innerHTML = fotos.length
-      ? fotos.map((g, i) =>
-          '<button class="cirurgia-item tap" data-cirurgia="' + i + '" aria-label="Ampliar foto: ' + esc(g.legenda || 'Cirurgia estética') + '">' +
-            '<img src="' + esc(g.imagem) + '" alt="' + esc(g.legenda || 'Cirurgia estética') + '" loading="lazy" decoding="async">' +
-            (g.legenda ? '<span class="cap">' + esc(g.legenda) + '</span>' : '') +
-          '</button>').join('')
-      : '<div class="cirurgia-slot"><i class="fa-regular fa-image"></i><strong>Espaço para foto</strong><small>aba cirurgias da planilha</small></div>' +
-        '<div class="cirurgia-slot"><i class="fa-regular fa-image"></i><strong>Espaço para foto</strong><small>aba cirurgias da planilha</small></div>';
+    const trilho = $('#cirurgiaTrilho');
+    const botao = $('#cirurgiaVerImagens');
 
-    const paginas = Math.ceil(fotos.length / 2);
-    $('#cirurgiaDots').innerHTML = paginas > 1
-      ? Array.from({ length: paginas }, (_, i) =>
-          '<button class="cdot' + (i === 0 ? ' active' : '') + '" data-pagina="' + i + '" aria-label="Página ' + (i + 1) + '"></button>').join('')
-      : '';
-
-    cirurgiaPagina = 0;
-    el.scrollLeft = 0;
-    if (cirurgiaTimer) clearInterval(cirurgiaTimer);
-    if (paginas > 1 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      cirurgiaTimer = setInterval(() => {
-        if (Date.now() < cirurgiaPausaAte) return;
-        const maxima = Math.ceil(DATA.cirurgias.length / 2) - 1;
-        cirurgiaPagina = cirurgiaPagina >= maxima ? 0 : cirurgiaPagina + 1;
-        irParaPaginaCirurgia(cirurgiaPagina);
-      }, 4000);
+    if (!fotos.length) {
+      trilho.innerHTML = [0, 1, 2].map(() =>
+        '<div class="cirurgia-mini placeholder"><i class="fa-regular fa-image"></i><span>Espaço para foto</span></div>').join('');
+      trilho.style.animation = 'none';
+      botao.hidden = true;
+      return;
     }
-  }
 
-  // anda de 2 em 2 fotos
-  function irParaPaginaCirurgia(pagina) {
-    const el = $('#cirurgiaCarrossel');
-    const alvo = el.children[Math.min(pagina * 2, el.children.length - 1)];
-    if (!alvo) return;
-    el.scrollTo({ left: alvo.offsetLeft - el.children[0].offsetLeft, behavior: 'smooth' });
-    atualizarDotsCirurgia(pagina);
-  }
-
-  function atualizarDotsCirurgia(pagina) {
-    document.querySelectorAll('#cirurgiaDots .cdot').forEach((d, i) => d.classList.toggle('active', i === pagina));
+    botao.hidden = false;
+    const repeticoes = Math.max(1, Math.ceil(6 / fotos.length));
+    let bloco = '';
+    for (let r = 0; r < repeticoes; r++) bloco += fotos.map(miniCirurgia).join('');
+    // duas metades iguais: a rolagem vai de 0 a -50% sem emenda
+    trilho.innerHTML = bloco + bloco;
+    trilho.style.animationDuration = Math.max(20, Math.round(fotos.length * repeticoes * 4.5)) + 's';
   }
 
   let fileirasAtuais = [];
@@ -2990,31 +2983,6 @@
         e.preventDefault();
         abrirEquipe(parseInt(card.dataset.membro, 10));
       }
-    });
-
-    // Carrossel da Cirurgia Estética: 2 fotos por vez, trocando sozinho
-    const carrosselCirurgia = $('#cirurgiaCarrossel');
-
-    carrosselCirurgia.addEventListener('scroll', () => {
-      cirurgiaPausaAte = Date.now() + 6000;
-      const itens = carrosselCirurgia.children;
-      if (itens.length < 3) return;
-      const passo = itens[2].offsetLeft - itens[0].offsetLeft;
-      if (!passo) return;
-      const pagina = Math.round(carrosselCirurgia.scrollLeft / passo);
-      if (pagina !== cirurgiaPagina) { cirurgiaPagina = pagina; atualizarDotsCirurgia(pagina); }
-    }, { passive: true });
-
-    $('#cirurgiaDots').addEventListener('click', (e) => {
-      const d = e.target.closest('[data-pagina]');
-      if (!d) return;
-      cirurgiaPausaAte = Date.now() + 8000;
-      irParaPaginaCirurgia(parseInt(d.dataset.pagina, 10));
-    });
-
-    carrosselCirurgia.addEventListener('click', (e) => {
-      const item = e.target.closest('[data-cirurgia]');
-      if (item) openLightbox(parseInt(item.dataset.cirurgia, 10), DATA.cirurgias);
     });
 
     $('#lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showLightbox(lightboxIndex - 1); });
