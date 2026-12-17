@@ -294,8 +294,8 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 60px;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 56px;
     align-items: center;
   }
 
@@ -360,6 +360,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 4.6;
     object-fit: cover;
     border-radius: 28px;
@@ -1777,7 +1778,14 @@
     </div>
 
     <div class="hero-media">
-      <img id="heroImage" src="" alt="Ambiente do Studio HC">
+      <img id="heroImage"
+           src="imagens/hero.jpg"
+           srcset="imagens/hero-480.jpg 480w, imagens/hero.jpg 900w"
+           sizes="(max-width: 992px) 480px, 46vw"
+           width="900" height="675"
+           alt="Ambiente do Studio HC"
+           fetchpriority="high"
+           decoding="async">
       <div class="hero-float hero-float-1">
         <i class="fa-solid fa-star"></i>
         <div>
@@ -2327,8 +2335,17 @@
       : titulo;
 
     const heroImg = $('#heroImage');
-    if (cfg.hero_imagem) { heroImg.src = cfg.hero_imagem; heroImg.hidden = false; }
-    else heroImg.hidden = true;
+    if (!cfg.hero_imagem) {
+      heroImg.hidden = true;
+    } else {
+      heroImg.hidden = false;
+      // mantém a versão responsiva quando é a foto padrão; troca se a planilha indicar outra
+      if (cfg.hero_imagem !== heroImg.getAttribute('src')) {
+        heroImg.removeAttribute('srcset');
+        heroImg.removeAttribute('sizes');
+        heroImg.src = cfg.hero_imagem;
+      }
+    }
 
     $('#heroStats').innerHTML = [
       ['<strong>100+</strong><span>procedimentos</span>'],
