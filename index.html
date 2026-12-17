@@ -180,6 +180,7 @@
     background: rgba(255,255,255,0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top);
   }
 
   header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
@@ -244,16 +245,20 @@
   .mobile-menu {
     display: none;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    margin-right: -10px;
-    font-size: 1.4rem;
+    width: 56px;
+    height: 56px;
+    margin-right: -12px;
+    font-size: 1.45rem;
     color: var(--dark);
     cursor: pointer;
     background: none;
     border: none;
     border-radius: 50%;
     touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    z-index: 2;
     transition: background 0.2s;
   }
   .mobile-menu:active { background: var(--primary-light); }
@@ -1586,7 +1591,7 @@
       display: none;
       flex-direction: column;
       position: absolute;
-      top: 80px;
+      top: calc(80px + env(safe-area-inset-top));
       left: 0;
       right: 0;
       background: var(--white);
@@ -1595,7 +1600,7 @@
       box-shadow: 0 24px 40px rgba(0,0,0,0.12);
       border-bottom: 1px solid var(--border);
       align-items: flex-start;
-      max-height: calc(100vh - 80px);
+      max-height: calc(100vh - 80px - env(safe-area-inset-top));
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -2906,12 +2911,23 @@
       document.body.style.overflow = '';
     }
 
-    mobile.addEventListener('click', () => {
+    let ultimoToque = 0;
+
+    function alternarMenu(e) {
+      if (e && e.cancelable) e.preventDefault();
+      const agora = Date.now();
+      if (agora - ultimoToque < 350) return; // evita toque duplo (touchend + click)
+      ultimoToque = agora;
+
       const open = links.classList.toggle('active');
       mobile.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
       mobile.setAttribute('aria-expanded', open);
       document.body.style.overflow = open ? 'hidden' : '';
-    });
+    }
+
+    // responde no toque (mais rápido no celular) e no clique (PC)
+    mobile.addEventListener('touchend', alternarMenu, { passive: false });
+    mobile.addEventListener('click', alternarMenu);
 
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
 
