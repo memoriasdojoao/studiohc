@@ -122,25 +122,19 @@
   .foto-placeholder {
     position: absolute;
     inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 8px;
-    padding: 24px;
-    color: var(--gray);
-    border: 2px dashed rgba(184, 145, 47, 0.5);
+    display: grid;
+    place-items: center;
     border-radius: 24px;
+    background:
+      radial-gradient(70% 55% at 70% 20%, rgba(255,255,255,0.9), transparent 60%),
+      linear-gradient(160deg, #f7efda, #fbe9ef);
+    color: rgba(184, 145, 47, 0.4);
   }
-  .foto-placeholder i { font-size: 2rem; color: var(--primary); margin-bottom: 6px; }
-  .foto-placeholder strong { color: var(--dark); font-size: 1rem; }
-  .foto-placeholder span { font-size: 0.85rem; }
-  .foto-placeholder code {
-    background: rgba(255,255,255,0.7);
-    padding: 1px 6px;
-    border-radius: 6px;
-    font-size: 0.8rem;
+
+  .foto-monograma {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    letter-spacing: 0.08em;
   }
 
   .kicker {
@@ -220,10 +214,8 @@
   <section class="founder">
     <div class="foto-moldura">
       <div class="foto-area" id="fotoArea">
-        <div class="foto-placeholder" id="fotoPlaceholder">
-          <i class="fa-regular fa-image"></i>
-          <strong>Espaço para a foto</strong>
-          <span>Salve a imagem em <code>imagens/helena.jpg</code><br>ou ajuste o caminho na planilha (<code>fundadora_foto</code>)</span>
+        <div class="foto-placeholder" id="fotoPlaceholder" aria-hidden="true">
+          <span class="foto-monograma">HC</span>
         </div>
       </div>
     </div>
