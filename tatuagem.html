@@ -142,9 +142,9 @@
   }
 
   .tatuador-foto {
-    width: 132px;
-    height: 132px;
-    border-radius: 18px;
+    width: 180px;
+    height: 180px;
+    border-radius: 20px;
     overflow: hidden;
     flex-shrink: 0;
     border: 1px solid rgba(201, 162, 74, 0.45);
@@ -152,7 +152,7 @@
     display: grid;
     place-items: center;
     color: rgba(201, 162, 74, 0.4);
-    font-size: 2.4rem;
+    font-size: 3rem;
   }
   .tatuador-foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.35) contrast(1.05); }
 
@@ -224,6 +224,27 @@
   .dica i { color: var(--ouro); animation: seta 1.8s ease-in-out infinite; }
   @keyframes seta { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 
+  .cta { text-align: center; margin-top: 30px; position: relative; z-index: 1; }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #5d8a6f, #355c47);
+    color: #fdfaf3;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .btn-wa:hover { transform: translateY(-3px); background: linear-gradient(135deg, #6b9a7d, #3e6b52); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45); }
+  .btn-wa i { font-size: 1.2rem; }
+
   .vazio {
     text-align: center;
     color: var(--cinza);
@@ -248,7 +269,7 @@
 
   @media (max-width: 620px) {
     .tatuador { flex-direction: column; text-align: center; }
-    .tatuador-foto { width: 112px; height: 112px; }
+    .tatuador-foto { width: 150px; height: 150px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -288,6 +309,12 @@
   <div class="trilha" id="trilha" aria-label="Fotos de tatuagens"></div>
 
   <p class="dica" id="dica" hidden><i class="fa-solid fa-arrows-left-right"></i> Arraste para o lado para ver todos</p>
+
+  <div class="cta">
+    <a class="btn-wa" id="botaoWhats" href="#" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> Agende sua tatuagem
+    </a>
+  </div>
 </main>
 
 <footer>
@@ -407,6 +434,15 @@
 
     $('#contagemFotos').textContent = fotos.length ? fotos.length + ' fotos' : '';
     $('#dica').hidden = fotos.length < 2;
+
+    const numero = String(cfg.whatsapp || '').replace(/\D/g, '');
+    const botao = $('#botaoWhats');
+    if (numero.length >= 10) {
+      botao.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent('Olá! Vim pelo site do ' + (cfg.marca || 'Studio HC') + ' e gostaria de agendar uma tatuagem. ✨');
+    } else {
+      botao.hidden = true;
+    }
+
     $('#ano').textContent = new Date().getFullYear();
   }
 

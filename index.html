@@ -566,7 +566,10 @@
   .menu-group.open .menu-group-head { border-bottom-color: #f0e9da; }
 
   .menu-group-icon {
-    width: 24px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
     text-align: center;
     color: var(--primary-dark);
     font-size: 0.95rem;
@@ -595,6 +598,10 @@
   .menu-vermais .vm-curto { display: none; }
 
   .menu-chevron {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
     color: #c2b598;
     font-size: 0.75rem;
     flex-shrink: 0;
@@ -642,7 +649,8 @@
   .menu-item:active { transform: scale(0.99); }
 
   .menu-name { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
-  .menu-star { color: #d9a520; font-size: 0.68rem; margin-right: 7px; }
+  .menu-star-slot { width: 15px; display: inline-block; text-align: center; }
+  .menu-star { color: #d9a520; font-size: 0.68rem; }
   .menu-dots { flex: 1; border-bottom: 1px dotted #ddd2bb; transform: translateY(-4px); min-width: 10px; }
 
   .menu-price { font-weight: 600; color: var(--primary-dark); white-space: nowrap; font-size: 0.9rem; flex-shrink: 0; }
@@ -2576,7 +2584,7 @@
         '<div class="menu-list" id="grupo-' + gi + '">' +
           g.itens.map(s =>
             '<button class="menu-item" data-service="' + esc(s.id) + '" aria-label="Detalhes de ' + esc(s.servico) + '">' +
-              '<span class="menu-name">' + (s.destaque ? '<i class="fa-solid fa-star menu-star" title="Destaque"></i>' : '') + esc(s.servico) + '</span>' +
+              '<span class="menu-name"><span class="menu-star-slot">' + (s.destaque ? '<i class="fa-solid fa-star menu-star" title="Destaque"></i>' : '') + '</span>' + esc(s.servico) + '</span>' +
               '<span class="menu-dots" aria-hidden="true"></span>' +
               '<span class="menu-price">' + esc(formatMoney(s.preco)) + '</span>' +
             '</button>'
