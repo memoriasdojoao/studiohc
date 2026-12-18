@@ -4,7 +4,7 @@
 //  guarda uma cópia de segurança para quando estiver offline.
 // ============================================================
 
-const CACHE = 'studio-hc-v4';
+const CACHE = 'studio-hc-v5';
 
 // Arquivos básicos guardados já na instalação
 const SHELL = [
@@ -13,6 +13,7 @@ const SHELL = [
   'helena-cristina.html',
   'planos.html',
   'cirurgia.html',
+  'tatuagem.html',
   'config.js',
   'dados-padrao.js',
   'pwa.js',

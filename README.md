@@ -13,6 +13,7 @@ Atualizou a planilha? Todos veem a mudança ao recarregar o site. Sem programar.
 | `helena-cristina.html` | Página da fundadora (história + foto) |
 | `planos.html` | Página dos planos (Pérola, Esmeralda e Diamante) |
 | `cirurgia.html` | Página com todas as fotos de cirurgia estética, inteiras e lado a lado |
+| `tatuagem.html` | Página do estúdio de tatuagem (tatuador + fotos dos trabalhos) |
 | `config.js` | Onde vai o ID da planilha do Google |
 | `dados-padrao.js` | Cópia local do cardápio (gerada do script), usada se a planilha não carregar |
 | `planilha/StudioHC-Cardapio.xlsx` | A planilha pronta para importar no Google Sheets |

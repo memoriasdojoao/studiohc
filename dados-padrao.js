@@ -28,7 +28,10 @@ window.DADOS_PADRAO = {
     "medico_nome": "Dr. Nome Sobrenome",
     "medico_crm": "CRM 00000",
     "medico_foto": "",
-    "cirurgia_texto": "Procedimentos estéticos realizados com avaliação médica, técnica e segurança."
+    "cirurgia_texto": "Procedimentos estéticos realizados com avaliação médica, técnica e segurança.",
+    "tatuador_nome": "Nome do Tatuador",
+    "tatuador_foto": "",
+    "tatuador_texto": "Traço autoral e atendimento de confiança. Conheça o estúdio de tatuagem do Studio HC."
   },
   "categorias": [
     {
@@ -897,6 +900,7 @@ window.DADOS_PADRAO = {
     }
   ],
   "cirurgias": [],
+  "tatuagens": [],
   "pacotes": [
     {
       "pacote": "Combo Noiva",

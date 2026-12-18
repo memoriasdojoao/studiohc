@@ -2481,6 +2481,15 @@
     renderMenuList();
   }
 
+  // Categorias que levam para uma página própria em vez de abrir a lista
+  const PAGINAS_CATEGORIAS = { tatuagem: 'tatuagem.html' };
+
+  function paginaDaCategoria(nome) {
+    const n = norm(nome);
+    const chave = Object.keys(PAGINAS_CATEGORIAS).find(k => n.startsWith(k));
+    return chave ? PAGINAS_CATEGORIAS[chave] : '';
+  }
+
   function agruparPacotes(lista) {
     const mapa = new Map();
     (lista || []).forEach(p => {
@@ -2554,11 +2563,14 @@
 
     html += grupos.map((g, gi) => {
       const aberto = buscando || UI.abertos.has(g.cat.nome);
-      return '<div class="menu-group' + (aberto ? ' open' : '') + '" data-group="' + esc(g.cat.nome) + '" data-rotulo="Ver ' + g.itens.length + ' procedimentos">' +
+      const pagina = paginaDaCategoria(g.cat.nome);
+      const rotuloLongo = pagina ? 'Abrir página' : 'Ver ' + g.itens.length + ' procedimentos';
+      const rotuloCurto = pagina ? 'Abrir' : 'Ver mais';
+      return '<div class="menu-group' + (aberto ? ' open' : '') + '" data-group="' + esc(g.cat.nome) + '" data-rotulo="' + esc(rotuloLongo) + '">' +
         '<button class="menu-group-head" type="button" data-toggle-cat="' + esc(g.cat.nome) + '" aria-expanded="' + aberto + '" aria-controls="grupo-' + gi + '">' +
           '<i class="fa-solid ' + esc(g.cat.icone) + ' menu-group-icon" aria-hidden="true"></i>' +
           '<span class="menu-group-title">' + esc(g.cat.nome) + '</span>' +
-          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '><span class="vm-longo">Ver ' + g.itens.length + ' procedimentos</span><span class="vm-curto">Ver mais</span></span>' +
+          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '><span class="vm-longo">' + esc(rotuloLongo) + '</span><span class="vm-curto">' + esc(rotuloCurto) + '</span></span>' +
           '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
         '</button>' +
         '<div class="menu-list" id="grupo-' + gi + '">' +
@@ -2586,6 +2598,9 @@
   }
 
   function toggleCat(nome) {
+    const pagina = paginaDaCategoria(nome);
+    if (pagina) { window.location.href = pagina; return; }
+
     if (UI.abertos.has(nome)) UI.abertos.delete(nome);
     else UI.abertos.add(nome);
 
