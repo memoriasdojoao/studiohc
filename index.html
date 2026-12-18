@@ -393,29 +393,35 @@
   .hero-float {
     position: absolute;
     z-index: 2;
-    background: var(--white);
+    background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: none;
     border-radius: 16px;
-    padding: 14px 18px;
-    box-shadow: var(--shadow);
+    padding: 10px 14px;
+    box-shadow: 0 16px 40px rgba(35, 27, 14, 0.12);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     animation: floatY 5s ease-in-out infinite;
   }
 
+  .hero-float strong { display: block; font-size: 0.95rem; line-height: 1.2; }
+
   .hero-float i {
-    width: 42px; height: 42px;
+    width: 34px; height: 34px;
     border-radius: 50%;
-    background: var(--primary-light);
-    color: var(--primary);
+    background: rgba(184, 145, 47, 0.16);
+    color: var(--primary-dark);
     display: grid;
     place-items: center;
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     flex-shrink: 0;
   }
 
   .hero-float strong { display: block; font-size: 0.95rem; line-height: 1.2; }
-  .hero-float span { font-size: 0.75rem; color: var(--gray); }
+
+  .hero-float span { font-size: 0.72rem; color: #4d473f; }
 
   .hero-float-1 { top: 6%; right: -6%; animation-delay: -1s; }
   .hero-float-2 { bottom: 7%; left: -7%; animation-delay: -3s; }
@@ -572,6 +578,8 @@
     font-size: 1.25rem;
     color: var(--dark);
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .menu-vermais {
@@ -581,11 +589,15 @@
     text-transform: uppercase;
     color: var(--primary-dark);
     white-space: nowrap;
+    flex-shrink: 0;
   }
+
+  .menu-vermais .vm-curto { display: none; }
 
   .menu-chevron {
     color: #c2b598;
     font-size: 0.75rem;
+    flex-shrink: 0;
     transition: transform 0.3s;
   }
 
@@ -605,24 +617,35 @@
     align-items: baseline;
     gap: 10px;
     padding: 10px 12px;
-    background: transparent;
-    border: none;
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(233, 225, 210, 0.9);
+    border-radius: 12px;
     cursor: pointer;
     text-align: left;
     font-family: inherit;
     font-size: 0.95rem;
     color: var(--dark);
-    transition: background 0.2s;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s;
   }
 
-  .menu-item:hover { background: var(--light-gray); }
+  .menu-item:hover,
+  .menu-item:focus-visible {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    border-color: rgba(184, 145, 47, 0.4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 20px rgba(35, 27, 14, 0.07);
+    outline: none;
+  }
 
-  .menu-name { font-weight: 500; }
+  .menu-item:active { transform: scale(0.99); }
+
+  .menu-name { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
   .menu-star { color: #d9a520; font-size: 0.68rem; margin-right: 7px; }
-  .menu-dots { flex: 1; border-bottom: 1px dotted #ddd2bb; transform: translateY(-4px); min-width: 16px; }
+  .menu-dots { flex: 1; border-bottom: 1px dotted #ddd2bb; transform: translateY(-4px); min-width: 10px; }
 
-  .menu-price { font-weight: 600; color: var(--primary-dark); white-space: nowrap; font-size: 0.9rem; }
+  .menu-price { font-weight: 600; color: var(--primary-dark); white-space: nowrap; font-size: 0.9rem; flex-shrink: 0; }
 
   /* Pacotes / combos */
   .packages-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -1652,6 +1675,8 @@
       justify-content: flex-start;
       overflow-x: auto;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       padding-bottom: 6px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -1710,6 +1735,15 @@
       from { transform: translateY(48px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
+  }
+
+  @media (max-width: 480px) {
+    .menu-vermais .vm-longo { display: none; }
+    .menu-vermais .vm-curto { display: inline; }
+    .menu-group-title { font-size: 1.12rem; }
+    .menu-group-head { gap: 10px; }
+    .menu-item { padding: 10px; font-size: 0.9rem; gap: 8px; }
+    .menu-price { font-size: 0.84rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2475,7 +2509,7 @@
         '<button class="menu-group-head" type="button" data-toggle-cat="__pacotes__" aria-expanded="' + aberto + '" aria-controls="grupo-pacotes">' +
           '<i class="fa-solid fa-gift menu-group-icon" aria-hidden="true"></i>' +
           '<span class="menu-group-title">Combos &amp; Pacotes</span>' +
-          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '>Ver ' + pacotes.length + ' pacotes</span>' +
+          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '><span class="vm-longo">Ver ' + pacotes.length + ' pacotes</span><span class="vm-curto">Ver mais</span></span>' +
           '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
         '</button>' +
         '<div class="menu-list packages-grid" id="grupo-pacotes">' + pacotes.map(pacoteCard).join('') + '</div>' +
@@ -2492,7 +2526,7 @@
         '<button class="menu-group-head" type="button" data-toggle-cat="' + esc(g.cat.nome) + '" aria-expanded="' + aberto + '" aria-controls="grupo-' + gi + '">' +
           '<i class="fa-solid ' + esc(g.cat.icone) + ' menu-group-icon" aria-hidden="true"></i>' +
           '<span class="menu-group-title">' + esc(g.cat.nome) + '</span>' +
-          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '>Ver ' + g.itens.length + ' procedimentos</span>' +
+          '<span class="menu-vermais"' + (aberto ? ' hidden' : '') + '><span class="vm-longo">Ver ' + g.itens.length + ' procedimentos</span><span class="vm-curto">Ver mais</span></span>' +
           '<i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>' +
         '</button>' +
         '<div class="menu-list" id="grupo-' + gi + '">' +
